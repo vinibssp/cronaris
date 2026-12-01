@@ -1,0 +1,7 @@
+# Dados locais das campanhas e chave do mestre: nunca versionar.
+CRONARIS_DADOS/
+*.bak
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1387 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Cronaris Jogador</title>
+<style>
+:root{--bg:#111513;--bg2:#1b201c;--card:#242821;--edge:#5a5542;--gold:#d7b781;--muted:#aaa995;--text:#f0eadc;--red:#d27b75;--green:#92c9a2;--shadow:0 15px 40px #0007}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0,#2a2920 0,transparent 46%),var(--bg);color:var(--text);font:14px/1.55 system-ui,Segoe UI,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}header{background:#181e1be8;display:flex;align-items:center;gap:14px;padding:16px max(16px,calc((100vw - 1400px)/2));border-bottom:1px solid #675840;position:sticky;top:0;z-index:9;backdrop-filter:blur(14px)}.brand{font:700 24px Georgia,serif;color:var(--gold);letter-spacing:.7px}.tag{background:#292e29;border:1px solid #6b644b;border-radius:50px;color:var(--muted);padding:3px 11px;font-size:11px}.network{margin-left:auto;font-size:12px;color:var(--red)}.network.good{color:var(--green)}.shell{max-width:1400px;margin:auto;padding:22px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:22px}.aside{align-self:start;position:sticky;top:91px}.portrait{background:linear-gradient(160deg,#41432e,#1c2420);border:1px solid #6c6046;box-shadow:var(--shadow);border-radius:17px;padding:20px;text-align:center;margin-bottom:14px}.avatar{width:90px;height:90px;border-radius:50%;background:#3b513f;border:3px solid #b79960;margin:5px auto 12px;display:grid;place-items:center;font:700 34px Georgia;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.hero-name{font:700 23px Georgia;overflow-wrap:anywhere}.hero-sub{color:var(--muted);font-size:12px}.health{background:#1d211d;height:13px;border-radius:20px;border:1px solid #5d5343;margin-top:16px;overflow:hidden}.health>div{height:100%;background:linear-gradient(90deg,#7b483c,#c57b62);width:0%;transition:width .2s}.hptext{color:#d9c5a8;font-weight:650;margin-top:7px}.nav{background:var(--bg2);border:1px solid #4a483c;border-radius:16px;padding:8px;box-shadow:var(--shadow)}.nav button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:#c7c3b3;border-radius:10px;padding:12px 15px;font-weight:600;margin:2px 0}.nav button.active,.nav button:hover{background:#574931;color:#fff0d0}.main{min-width:0}.title{font:700 30px Georgia;color:#e6cd9a;margin:3px 0 6px}.subtitle{color:var(--muted);font-size:13px;margin-bottom:22px}.card{background:linear-gradient(170deg,#242821,#1c221d);border:1px solid #514c3e;border-radius:15px;padding:19px;margin:12px 0;box-shadow:0 7px 22px #0003}.card h3{font:700 19px Georgia;color:var(--gold);margin:0 0 14px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.stat{border:1px solid #595444;border-radius:10px;background:#1a1e1a;padding:11px 15px}.stat span{display:block;color:#b6b09d;font-size:11px;text-transform:uppercase;letter-spacing:.7px}.stat strong{font:700 22px Georgia;color:#e8cca1}.field{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid #3b3c34}.field label{font-size:13px;min-width:115px;color:#d6ccb7;flex:1}.field input{width:min(230px,52%);min-width:60px;background:#121813;border:1px solid #5a5b48;border-radius:8px;color:var(--text);padding:8px}.field input:disabled{opacity:.55}.btn{border:1px solid #9b8055;border-radius:9px;padding:9px 13px;background:#62513a;color:#fff1d7;font-weight:650;transition:background .12s}.btn:hover:not(:disabled){background:#80643d}.btn.alt{background:#2e332c;border-color:#696651}.btn.danger{background:#633f38;border-color:#9e6257}.btn.good{background:#375f48;border-color:#74ad83}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.grow{flex:1}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #44483a;background:#1b211c;border-radius:10px;padding:12px 14px;margin:8px 0}.item .name{font-weight:750}.item small{display:block;color:var(--muted);margin-top:3px}.pill{background:#463c2a;color:#e2c995;border-radius:6px;font-size:11px;padding:3px 7px;white-space:nowrap}.flex-right{display:flex;gap:7px;flex-wrap:wrap;justify-content:end}.inputs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}input.big{background:#121813;border:1px solid #716347;border-radius:8px;padding:12px;color:var(--text);min-width:140px;flex:1}textarea{background:#121813;border:1px solid #716347;border-radius:8px;color:var(--text);width:100%;resize:vertical;padding:11px;min-height:84px}#flash{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#254434;border:1px solid #8eb797;color:white;padding:12px 18px;border-radius:9px;box-shadow:var(--shadow);z-index:99;display:none;max-width:90vw}.alert{color:#df9587;background:#422f2c;border:1px solid #a66f60;padding:10px;border-radius:9px;margin:12px 0}.note{background:#302d21;border-left:3px solid #b69662;padding:12px;border-radius:5px;color:#e2d2b8}.view{display:none}.view.active{display:block}.diceTotal{font:700 42px Georgia;color:#f2d49d}.diceLine{padding:10px;border-bottom:1px solid #474837}.mapbox{width:100%;height:min(70vh,690px);background:#101510;border:1px solid #514c3e;border-radius:13px;position:relative;overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:grab}.mapbox.grabbing{cursor:grabbing}.mapart{position:relative;transform-origin:50% 50%;box-shadow:0 8px 30px #000c;max-width:95%;max-height:95%;display:none}.mapart img,.mapart video{display:block;width:100%;height:100%;object-fit:contain}.maplayer{position:absolute;inset:0;pointer-events:none}.maptoken{position:absolute;border:2px solid #d8b776;border-radius:50%;background:#375849;display:grid;place-items:center;width:35px;height:35px;transform:translate(-50%,-50%);box-shadow:0 3px 10px #000;white-space:nowrap}.maptoken small{position:absolute;top:100%;margin-top:5px;background:#111c;border-radius:4px;padding:2px 4px;color:white;font-size:10px}.mappin{position:absolute;width:18px;height:18px;background:#d4ab60;border:2px solid #fff0cd;border-radius:50%;transform:translate(-50%,-100%)}#mapFog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mapempty{padding:22px;text-align:center;color:#aaa993}.sethp{width:88px;background:#121813;border:1px solid #6b5f49;color:white;border-radius:8px;padding:8px}button:focus-visible,input:focus-visible{outline:2px solid #edc484;outline-offset:2px}a{color:#e4c38a}footer{color:#8b8b7d;font-size:11px;text-align:center;padding:32px}
+@media(max-width:850px){.shell{display:block;padding:14px}.aside{position:static;display:flex;gap:12px;align-items:stretch;margin-bottom:18px}.portrait{width:40%;min-width:150px;margin:0;padding:10px}.avatar{width:60px;height:60px;font-size:24px}.hero-name{font-size:18px}.nav{flex:1;display:grid;grid-template-columns:repeat(2,1fr);align-items:center}.nav button{padding:9px;font-size:12px}.title{font-size:25px}header{padding:12px}.brand{font-size:20px}}@media(max-width:480px){.aside{display:block}.portrait{width:100%;margin-bottom:10px}.nav{grid-template-columns:repeat(3,1fr)}.nav button{font-size:10px;justify-content:center;padding:9px 2px}.item{flex-wrap:wrap}.item .flex-right{width:100%;justify-content:flex-start}}
+
+<style>
+.crTokenAvatar{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;border-radius:inherit}
+.crTokenAvatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.mapbox .crOwn{border-color:#83e0ab;box-shadow:0 0 0 3px #99e5ad44;cursor:grab;touch-action:none}
+.mapbox .crOwn:active{cursor:grabbing}
+.mapbox .crToken{user-select:none;-webkit-user-select:none}
+.mapbox{min-height:320px;touch-action:none}
+#view-create label,#view-library label,#crItemForm label,#crAbilityForm label{display:block;font-size:13px;color:#e4d4bb;margin:7px 0}
+#view-create input,#view-create select,#crItemForm input,#crItemForm select,#crAbilityForm input,#crAbilityForm select{width:100%;max-width:100%;padding:10px;background:#111913;color:#f0e7d4;border:1px solid #726344;border-radius:8px}
+#view-create .row label{flex:1}.grid3 label input{width:100%}
+.nav button{font-size:13px}
+@media(max-width:480px){header{position:relative}.shell{padding:9px}.nav{grid-template-columns:repeat(4,minmax(0,1fr))}.nav button{font-size:10px}.mapbox{height:58vh;min-height:280px}.maptoken small{font-size:9px}}
+.mapbox .crToken{padding:0;overflow:visible;box-sizing:border-box;display:block;min-width:0;min-height:0}
+.mapbox .crTokenAvatar{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;overflow:hidden;font:700 16px Georgia;color:#f8e5ba;background:#3b584b}
+.mapbox .crTokenAvatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit}
+.mapbox .crToken.square,.mapbox .crToken.square .crTokenAvatar{border-radius:8px}
+#crChat{max-height:270px;overflow:auto;padding:8px;background:#131b15;border:1px solid #4a5444;border-radius:9px;margin:12px 0}
+.crBubble{max-width:92%;background:#2b352c;border-left:3px solid #8cc49a;border-radius:9px;padding:10px;margin:9px 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.crBubble.mine{margin-left:auto;background:#4a3d2d;border-color:#e3b978}
+.crBubble small{display:block;text-align:right;color:#c1b6a3;font-size:10px;margin-top:4px}
+#crRollHud{position:fixed;top:75px;right:16px;z-index:3000;background:#1e3325;border:2px solid #e0bb76;color:#fff0d5;border-radius:14px;box-shadow:0 8px 40px #000c;padding:15px;max-width:min(350px,90vw);pointer-events:auto}
+#crRollHud strong{display:block;font:700 26px Georgia;color:#f4d494;margin:4px 0}
+#crRollHud small{display:block;color:#d8d3bd}
+@media(max-width:600px){#crRollHud{top:15px;right:9px;left:9px;max-width:none}.mapbox .crToken small{font-size:8px}}
+</style>
+<style>
+.cr12-group{padding:13px;margin:14px 0;background:#171e18;border:1px solid #5f5a45;border-radius:12px}
+.cr12-group summary{font:700 18px Georgia;color:#e6c58e;cursor:pointer;padding:6px}
+.cr12-group h4{color:#d8c39e;font:650 15px system-ui;margin:15px 0 7px}
+.cr12-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.cr12-skills label{background:#222920;border-radius:8px;padding:7px 11px;border:1px solid #4c5948;margin:0!important}
+.cr12-skills select{margin-top:6px}.cr12-skills small{display:inline;color:#9fbc9f}
+.cr12-saves{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}
+.cr12-saves label{display:flex!important;align-items:center;gap:7px;background:#222920;border-radius:7px;padding:9px}
+.cr12-saves input{width:auto!important;min-width:16px;accent-color:#dcb77e}
+.cr12-resource-row{display:flex;align-items:end;gap:7px;flex-wrap:wrap;margin:9px 0;padding:8px;border:1px solid #54523d;border-radius:10px;background:#22261d}
+.cr12-resource-row label{flex:1;min-width:95px}.cr12-resource-row label:first-child{flex:2;min-width:150px}
+.cr12-resource-row input,.cr12-resource-row select{width:100%}
+.cr12-images img{display:block;margin:9px 0;max-width:155px;width:100%;max-height:145px;object-fit:cover;border:2px solid #a68d60;border-radius:12px}
+.cr12-images img[hidden]{display:none}
+.cr12-statline{display:flex;justify-content:space-between;gap:10px;padding:9px 5px;border-bottom:1px solid #494a37;font-size:13px}
+.cr12-sheet-token{height:48px;width:48px;object-fit:cover;border:2px solid #d5b77c;border-radius:50%;margin-right:9px}
+@media(max-width:600px){.cr12-resource-row label{min-width:47%}.cr12-skills{grid-template-columns:repeat(2,minmax(0,1fr))}.cr12-skills label{font-size:11px}}
+</style>
+</head><body>
+<header><div class="brand">DAKONS</div><span class="tag">JOGADOR</span><div class="network" id="network">● Conectando...</div></header>
+<div class="shell"><aside class="aside"><div class="portrait"><div class="avatar" id="avatar">⚔</div><div class="hero-name" id="heroName">Aguardando ficha</div><div class="hero-sub" id="heroSub">Sua mesa de RPG</div><div class="health" role="meter" id="hpbar"><div></div></div><div class="hptext" id="hptext">— PV</div></div><div class="nav" role="navigation" aria-label="Painéis de jogador"><button data-tab="ficha" class="active">📜 Ficha</button><button data-tab="bag">🎒 Inventário</button><button data-tab="magic">✨ Habilidades</button><button data-tab="roll">🎲 Dados</button><button data-tab="map">🗺 Mapa</button><button data-tab="notes">✉ Recados</button></div></aside>
+<main class="main"><div class="title" id="viewTitle">Minha ficha</div><div class="subtitle" id="viewSub">Sua ficha e suas escolhas: criação, evolução e recursos completos.</div>
+<section id="view-ficha" class="view active"><div class="grid3" id="quickstats"></div><div id="sheetFields"></div></section>
+<section id="view-bag" class="view"><div id="wallet" class="card"></div><div id="items"></div></section>
+<section id="view-magic" class="view"><div id="abilities"></div></section>
+<section id="view-roll" class="view"><div class="card"><h3>🎲 Rolagem de dados</h3><div class="inputs"><input class="big" id="diceExpr" value="1d20" placeholder="Ex.: 2d6+3"><label><input type="checkbox" id="dicePublic" checked> Pública</label><button class="btn" id="rollBtn">Rolar</button></div><p class="tiny">Dados sorteados no servidor. O mestre recebe a rolagem, mesmo quando ela é secreta.</p><div id="diceLast"></div></div><div class="card"><h3>Rolagens recentes</h3><div id="rollHistory"></div></div></section>
+<section id="view-map" class="view"><div class="row"><p class="muted grow" id="mapName">Cena compartilhada pelo mestre</p><button class="btn alt" id="mapReset">Enquadrar</button></div><div class="mapbox" id="mapBox"><span class="mapempty" id="mapEmpty">Aguardando a apresentação do mestre.</span><div class="mapart" id="mapArt"><img id="mapImage" alt="Mapa da sessão"><div class="maplayer" id="mapPins"></div><div class="maplayer" id="mapTokens"></div><canvas id="mapFog"></canvas></div></div><p class="tiny">Você pode ampliar e mover o mapa. A névoa e as informações ocultas são controladas pelo mestre.</p></section>
+<section id="view-notes" class="view"><div class="card"><h3>Mensagem ao mestre</h3><textarea id="chatText" maxlength="1200" placeholder="Uma dúvida, ação ou recado particular..."></textarea><div class="row" style="justify-content:end;margin-top:9px"><button class="btn" id="chatSend">Enviar mensagem</button></div></div><div class="card"><h3>Conversa privada com o mestre</h3><div id="crChat"></div><h3>Atividades</h3><div id="receipts"></div></div></section>
+</main></div><div id="flash" role="status"></div><footer>DAKONS Jogador · Acesso individual · O mestre controla as permissões</footer>
+<script>
+'use strict';
+const token=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'');
+const state={data:null,tab:'ficha',revision:-1,media:new Map(),mapZoom:1,mapX:0,mapY:0,mapKey:'',pending:new Set(),lastDice:null};
+const $=id=>document.getElementById(id);const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function text(id,value){$(id).textContent=value??''}
+function flash(message,bad=false){const e=$('flash');e.textContent=message;e.style.background=bad?'#693e39':'#254434';e.style.display='block';clearTimeout(flash.t);flash.t=setTimeout(()=>e.style.display='none',3900)}
+async function request(path,method='GET',body=null){let r;try{r=await fetch(path,{method,headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'})}catch{throw Error('Servidor indisponível. Verifique a conexão com o mestre.')}let json=await r.json().catch(()=>({}));if(!r.ok)throw Error(json.error||'Falha na conexão.');return json}
+async function action(type,body){try{const r=await request('/api/player/action','POST',{type,...body});if(type==='roll'){state.lastDice=r.receipt;flash('🎲 '+r.receipt.summary)}else flash(type==='ability'?'Habilidade utilizada. Atualizando efeitos…':type==='use'?'Item utilizado. Atualizando efeitos…':'Ação registrada.');state.revision=-1;await update();return r}catch(e){flash(e.message,true);throw e}}
+function setTab(tab){state.tab=tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+tab));const titles={ficha:'Minha ficha',bag:'Inventário',magic:'Magias e habilidades',roll:'Rolagens de dados',map:'Mapa da sessão',notes:'Mensagens e atividades'};text('viewTitle',titles[tab]||'Minha ficha');if(tab==='map')drawMap();}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function fieldVal(sheet,name){for(const sec of sheet.sections||[])for(const f of sec.fields||[])if(String(f.label||'').trim().toLowerCase()===name.toLowerCase())return String(f.value??'');return ''}
+function integer(v,def=0){const n=Number(v);return Number.isFinite(n)?Math.round(n):def}
+function mod(v){const n=String(v??'').trim()===''?10:Number(v);return Number.isFinite(n)?Math.floor((n-10)/2):0}
+function signed(v){return(v>=0?'+':'')+v}
+function renderSheet(){const d=state.data,s=d?.snapshot;if(!s){text('heroName','Aguardando ficha');$('sheetFields').innerHTML='<p class="note">O mestre ainda não publicou sua ficha. Aguarde ou peça para ele clicar em “Sincronizar fichas”.</p>';return}
+ const perms=d.permissions; text('heroName',s.name||d.name);text('heroSub',(fieldVal(s,'Classe')||'Aventureiro')+(fieldVal(s,'Nível')?' · Nível '+fieldVal(s,'Nível'):''));const hp=integer(s.hp),mx=Math.max(1,integer(s.maxHp,10));text('hptext',`${hp} / ${mx} PV`);$('hpbar').firstElementChild.style.width=(Math.min(100,Math.max(0,100*hp/mx)))+'%';
+ $('quickstats').innerHTML=[['CA',s.ca??'—'],['Nível',fieldVal(s,'Nível')||'—'],['Mana atual',fieldVal(s,'Mana atual')||'—'],['Deslocamento',fieldVal(s,'Deslocamento')||'—']].map(([a,b])=>`<div class="stat"><span>${esc(a)}</span><strong>${esc(b)}</strong></div>`).join('');
+ if(perms.resources&&s.tokenId){$('quickstats').insertAdjacentHTML('beforeend',`<div class="stat"><span>PV atual</span><div class="row"><input class="sethp" type="number" id="hpInput" min="-99" max="${mx}" value="${hp}"><button class="btn alt" data-hp="save">Salvar</button></div></div>`)}
+ const secMarkup=sec=>`<div class="card"><h3>${esc(sec.title)}</h3>${(sec.fields||[]).map(f=>`<div class="field"><label for="f-${esc(f.id)}">${esc(f.label)}</label><input id="f-${esc(f.id)}" data-field="${esc(f.id)}" value="${esc(f.value)}" ${perms.editSheet?'':'disabled'}><button class="btn alt" data-savefield="${esc(f.id)}" ${perms.editSheet?'':'disabled'}>Salvar</button></div>`).join('')||'<p class="muted">Sem campos</p>'}</div>`;
+ const technical=[],main=[];for(const sec of s.sections||[]){if(s.kind==='complete'&&['atributos','testes e perícias'].includes(String(sec.title||'').trim().toLowerCase()))technical.push(sec);else main.push(sec)}
+ $('sheetFields').innerHTML=main.map(secMarkup).join('')+(technical.length?'<details class="card"><summary style="color:var(--gold);cursor:pointer;font-weight:650">Campos clássicos da ficha (edição de atributos e campos antigos)</summary>'+technical.map(secMarkup).join('')+'</details>':'')+'<div class="card"><h3>Anotações da ficha</h3><p class="muted" style="white-space:pre-wrap">'+esc(s.notes||'Sem anotações.')+'</p></div>';
+ if(s.kind==='complete')renderSkills(s);
+}
+const SKILLS={'Acrobacia':'Destreza','Adestrar Animais':'Sabedoria','Arcanismo':'Inteligência','Atletismo':'Força','Atuação':'Carisma','Enganação':'Carisma','Furtividade':'Destreza','História':'Inteligência','Intimidação':'Carisma','Intuição':'Sabedoria','Investigação':'Inteligência','Medicina':'Sabedoria','Natureza':'Inteligência','Percepção':'Sabedoria','Persuasão':'Carisma','Prestidigitação':'Destreza','Religião':'Inteligência','Sobrevivência':'Sabedoria'};
+function renderSkills(s){const lv=integer(fieldVal(s,'Nível'),1);const prof=Number(fieldVal(s,'Proficiência'))||2+Math.floor((Math.max(1,lv)-1)/4);const stats=['Força','Destreza','Constituição','Inteligência','Sabedoria','Carisma'];const abilities=stats.map(stat=>`<div class="stat"><span>${esc(stat)}</span><strong>${signed(mod(fieldVal(s,stat)))}</strong><small class="tiny">Valor ${esc(fieldVal(s,stat))||'10'}</small></div>`).join('');const skills=Object.entries(SKILLS).map(([name,stat])=>{const p=s.proficiencies?.skills?.[name],bonus=mod(fieldVal(s,stat))+(p?prof*(p==='expert'?2:1):0);return `<div class="item"><div><b>${esc(name)}</b><small>${p?'✓ Proficiência · ':''}${esc(stat)}</small></div><button class="btn alt" data-rollskill="${esc(name)}" data-bonus="${bonus}">🎲 ${signed(bonus)}</button></div>`}).join('');$('sheetFields').insertAdjacentHTML('afterbegin',`<div class="card"><h3>Atributos e modificadores</h3><div class="grid3">${abilities}</div></div><div class="card"><h3>Testes de perícia</h3><p class="tiny">Bônus automático, incluindo proficiência configurada pelo mestre.</p>${skills}</div>`)}
+function renderInventory(){const d=state.data,s=d?.snapshot;if(!s){$('items').innerHTML='<p class="muted">Aguardando ficha</p>';return}const perms=d.permissions;const wallet=s.wallet||{};$('wallet').innerHTML='<h3>Moedas</h3><div class="row">'+Object.entries(wallet).map(([k,v])=>`<span class="pill">${esc(k.toUpperCase())}: ${esc(v)}</span>`).join('')+'</div>';
+ $('items').innerHTML=(s.inventory||[]).map(i=>`<div class="item"><div class="grow"><div class="name">${esc(i.name)} <span class="pill">×${Math.max(0,integer(i.qty))}</span> ${i.equipped?'<span class="pill">Equipado</span>':''}</div><small>${esc(i.type||'Item')} · ${esc(i.rarity||'')} ${i.identified===false?'· Não identificado':''}</small>${i.description?`<small>${esc(i.description)}</small>`:''}</div><div class="flex-right">${['weapon','armor','shield','equipment'].includes(i.type)?`<button class="btn alt" data-equip="${esc(i.id)}" ${perms.inventory?'':'disabled'}>${i.equipped?'Desequipar':'Equipar'}</button>`:''}${['consumable','item','weapon'].includes(i.type)?`<button class="btn" data-use="${esc(i.id)}" ${perms.inventory?'':'disabled'}>Usar</button>`:''}</div></div>`).join('')||'<div class="note">Nenhum item no inventário.</div>'}
+function renderAbilities(){const s=state.data?.snapshot;if(!s){$('abilities').innerHTML='Aguardando ficha';return}const perms=state.data.permissions;$('abilities').innerHTML=(s.abilities||[]).map(a=>`<div class="card"><div class="row"><div class="grow"><h3 style="margin-bottom:3px">${esc(a.name)}</h3><span class="pill">${esc(a.kind||'Habilidade')}</span> ${a.level?`<span class="pill">Círculo ${esc(a.level)}</span>`:''}</div><button class="btn" data-ability="${esc(a.id)}" ${perms.abilities?'':'disabled'}>Usar habilidade</button></div><p class="muted">${esc(a.description||'Sem descrição.')}</p><p class="tiny">${a.resource?'Recurso: '+esc(a.resource)+' · Custo: '+esc(a.cost||0):'Sem consumo automático configurado'}${a.dice?' · Dados: '+esc(a.dice):''}${a.uses?' · Usos: '+integer(s.abilityUses?.[a.id])+'/'+a.uses:''}</p></div>`).join('')||'<div class="note">Nenhuma habilidade atribuída a esta ficha.</div>';}
+function renderRoll(){const d=state.data||{},rolls=(d.rolls||[]).slice().reverse();
+ $('rollHistory').innerHTML=rolls.slice(0,35).map(r=>`<div class="diceLine"><span class="pill">${r.public?'🌐 Público':'🔒 Privado'}</span> <b>${esc(r.playerName)}: ${esc(r.expression)} = ${esc(r.total)}</b><div class="tiny">${esc(r.details)}</div></div>`).join('')||'<p class="muted">Nenhuma rolagem registrada.</p>';
+ const last=rolls[0];if(last)$('diceLast').innerHTML=`<div class="stat" style="margin-top:15px"><span>Última rolagem · ${last.public?'Pública':'Privada'}</span><strong>${esc(last.expression)} = ${esc(last.total)}</strong><small>${esc(last.details)}</small></div>`;
+ else $('diceLast').innerHTML='';}
+function renderNotes(){const d=state.data||{},receipts=d.receipts||[],chat=d.chat||[];
+ $('receipts').innerHTML=receipts.filter(r=>r.type!=='roll').slice(0,30).map(r=>`<div class="diceLine"><span class="pill">${esc(r.status)}</span> ${esc(r.summary)} <small class="tiny">${new Date(r.at*1000).toLocaleTimeString('pt-BR')}</small></div>`).join('')||'<p class="muted">Sem atividades por enquanto.</p>';
+ const el=$('crChat');if(!el)return;const key=chat.map(c=>c.id).join('|');if(el.dataset.chatKey===key)return;el.dataset.chatKey=key;
+ el.innerHTML=chat.map(c=>`<div class="crBubble ${c.sender==='player'?'mine':''}"><b>${c.sender==='player'?'Você':'Mestre'}:</b> ${esc(c.message)}<small>${new Date(c.at*1000).toLocaleTimeString('pt-BR')}</small></div>`).join('')||'<p class="muted">Converse em particular com o mestre.</p>';
+ el.scrollTop=el.scrollHeight;
+}
+async function mediaUrl(id){if(!id)return null;if(state.media.has(id))return state.media.get(id);let r=await fetch('/api/player/media/'+encodeURIComponent(id),{headers:{Authorization:'Bearer '+token}});if(!r.ok)return null;const u=URL.createObjectURL(await r.blob());state.media.set(id,u);return u}
+function fogAction(c,a,w,h){c.beginPath();if(a.kind==='brush'){const pts=a.points||[];if(!pts.length)return;c.lineCap='round';c.lineJoin='round';c.lineWidth=(a.radius||3)*2*w/100;c.moveTo(pts[0][0]*w/100,pts[0][1]*h/100);if(pts.length===1){c.arc(pts[0][0]*w/100,pts[0][1]*h/100,(a.radius||3)*w/100,0,Math.PI*2);c.fill()}else{for(const p of pts.slice(1))c.lineTo(p[0]*w/100,p[1]*h/100);c.stroke()}}else if(a.kind==='rect'){c.rect(Math.min(a.x1,a.x2)*w/100,Math.min(a.y1,a.y2)*h/100,Math.abs(a.x2-a.x1)*w/100,Math.abs(a.y2-a.y1)*h/100);c.fill()}else if(a.kind==='poly'){const pts=a.points||[];if(pts.length<3)return;c.moveTo(pts[0][0]*w/100,pts[0][1]*h/100);for(const pt of pts.slice(1))c.lineTo(pt[0]*w/100,pt[1]*h/100);c.closePath();c.fill()}}
+function mapFog(){const scene=state.data?.scene,canvas=$('mapFog'),a=$('mapArt'),f=scene?.fog;if(!a.clientWidth)return;canvas.width=Math.max(1,Math.round(a.clientWidth));canvas.height=Math.max(1,Math.round(a.clientHeight));const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);if(!f?.enabled)return;c.fillStyle='#050505';c.fillRect(0,0,canvas.width,canvas.height);for(const x of f.actions||[]){c.save();c.globalCompositeOperation=x.op==='cover'?'source-over':'destination-out';c.fillStyle='#000';c.strokeStyle='#000';fogAction(c,x,canvas.width,canvas.height);c.restore()}}
+async function drawMap(){const scene=state.data?.scene;if(!scene){$('mapEmpty').style.display='block';$('mapArt').style.display='none';text('mapName','Aguardando o mestre compartilhar um mapa.');return}text('mapName',scene.name||'Mapa');$('mapEmpty').style.display='none';const a=$('mapArt'),img=$('mapImage'),box=$('mapBox');a.style.display='block';
+ const imgId=scene.mediaId||'';if(imgId!==state.mapKey){state.mapKey=imgId;const url=await mediaUrl(imgId);if(!url){img.style.display='none';a.style.width='700px';a.style.height='480px';a.style.background='#283028';}else{let el=img;if(scene.mediaType?.startsWith('video/')){if(el.tagName!=='VIDEO'){el=document.createElement('video');el.id='mapImage';el.autoplay=true;el.loop=true;el.muted=true;el.playsInline=true;img.replaceWith(el)}}else if(el.tagName!=='IMG'){el=document.createElement('img');el.id='mapImage';img.replaceWith(el)}el.style.display='block';el.onload=()=>{drawMap();mapFog()};el.onloadedmetadata=()=>{drawMap();mapFog()};el.src=url;if(el.tagName==='VIDEO')el.play().catch(()=>{})}}
+ const w=box.clientWidth*.94,h=box.clientHeight*.9;let ratio=1;const image=$('mapImage');if(image.naturalWidth&&image.naturalHeight)ratio=image.naturalWidth/image.naturalHeight;else if(image.videoWidth)ratio=image.videoWidth/image.videoHeight;let aw=w,ah=w/ratio;if(ah>h){ah=h;aw=h*ratio}a.style.width=aw+'px';a.style.height=ah+'px';a.style.transform=`translate(${state.mapX}px,${state.mapY}px) scale(${state.mapZoom})`;
+ $('mapPins').innerHTML=(scene.pins||[]).map(p=>`<span class="mappin" title="${esc(p.name)}" style="left:${Number(p.x)||0}%;top:${Number(p.y)||0}%"></span>`).join('');$('mapTokens').innerHTML=(scene.tokens||[]).map(t=>`<span class="maptoken" title="${esc(t.name)}" style="left:${Number(t.x)||0}%;top:${Number(t.y)||0}%">${esc((t.name||'?').slice(0,1).toUpperCase())}<small>${esc(t.name)}</small></span>`).join('');requestAnimationFrame(mapFog);
+}
+let dragging=null;const box=$('mapBox');box.addEventListener('wheel',e=>{e.preventDefault();state.mapZoom=Math.min(3,Math.max(.65,state.mapZoom*(e.deltaY<0?1.12:.88)));drawMap()},{passive:false});box.addEventListener('pointerdown',e=>{dragging={x:e.clientX,y:e.clientY,ox:state.mapX,oy:state.mapY};box.setPointerCapture(e.pointerId);box.classList.add('grabbing')});box.addEventListener('pointermove',e=>{if(!dragging)return;state.mapX=dragging.ox+e.clientX-dragging.x;state.mapY=dragging.oy+e.clientY-dragging.y;$('mapArt').style.transform=`translate(${state.mapX}px,${state.mapY}px) scale(${state.mapZoom})`});box.addEventListener('pointerup',()=>{dragging=null;box.classList.remove('grabbing')});$('mapReset').onclick=()=>{state.mapZoom=1;state.mapX=state.mapY=0;drawMap()};window.addEventListener('resize',()=>{if(state.tab==='map')drawMap()});
+let busy=false;async function update(){if(busy)return;busy=true;try{let d=await request('/api/player/state');$('network').textContent='● Conectado ao mestre';$('network').classList.add('good');if(d.revision!==state.revision){state.data=d;state.revision=d.revision;renderSheet();renderInventory();renderAbilities();renderRoll();renderNotes();if(state.tab==='map')drawMap();if(d.snapshot?.portraitMediaId){mediaUrl(d.snapshot.portraitMediaId).then(url=>{if(url)$('avatar').innerHTML='<img alt="Retrato" src="'+url+'">'}).catch(()=>{})}}}catch(e){$('network').textContent='● '+e.message;$('network').classList.remove('good')}finally{busy=false}}
+let tick=setInterval(update,2500);update();
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-savefield],[data-equip],[data-use],[data-ability],[data-hp],[data-rollskill]');if(!b)return;try{b.disabled=true;if(b.dataset.savefield){const f=$("f-"+b.dataset.savefield);await action('field',{fieldId:b.dataset.savefield,value:f?.value??''})}else if(b.dataset.equip){await action('equip',{stackId:b.dataset.equip})}else if(b.dataset.use){await action('use',{stackId:b.dataset.use})}else if(b.dataset.ability){await action('ability',{abilityId:b.dataset.ability})}else if(b.dataset.hp){const n=Number($('hpInput')?.value);if(!Number.isInteger(n))throw Error('Digite um PV inteiro.');await action('hp',{value:n})}else if(b.dataset.rollskill){setTab('roll');$('diceExpr').value='1d20'+(Number(b.dataset.bonus)>=0?'+':'')+Number(b.dataset.bonus);await action('roll',{expression:$('diceExpr').value,public:$('dicePublic').checked})}}catch(e){flash(e.message,true)}finally{b.disabled=false}});
+$('rollBtn').onclick=()=>action('roll',{expression:$('diceExpr').value,public:$('dicePublic').checked}).catch(()=>{});
+$('chatSend').onclick=async()=>{const x=$('chatText').value.trim();if(!x)return;try{await request('/api/player/chat','POST',{message:x});$('chatText').value='';state.revision=-1;await update();flash('Mensagem privada entregue ao mestre.')}catch(e){flash(e.message,true)}};
+window.addEventListener('beforeunload',()=>{for(const u of state.media.values())URL.revokeObjectURL(u)});
+</script><script>
+/* Cronaris Jogador · funcionalidades do primeiro núcleo multiplayer */
+'use strict';
+(function(){
+  document.title='Cronaris · Jogador V1.2';
+  document.querySelector('.brand').textContent='CRONARIS';
+  document.querySelector('footer').textContent='Cronaris Jogador · Seu personagem, suas escolhas';
+  document.querySelector('.tag').textContent='JOGADOR · CONECTADO';
+  document.querySelector('#viewSub').textContent='Sua ficha, seus itens e suas ações — sincronizados à mesa.';
+  const nav=document.querySelector('.nav');
+  const addNav=(tab,label)=>{const b=document.createElement('button');b.dataset.tab=tab;b.textContent=label;nav.appendChild(b)};
+  addNav('create','✦ Personagens');addNav('library','📚 Biblioteca');
+  const main=document.querySelector('main.main');
+  const extra=document.createElement('div');
+  extra.innerHTML=`
+   <section id="view-create" class="view">
+    <div class="card"><h3>Seus personagens</h3><div class="row wrap"><label class="grow">Personagem atual<select id="crCharacterSelect"></select></label><button class="btn alt" id="crEditCharacter">✎ Editar personagem</button><button class="btn alt" id="crNewCharacter">＋ Novo personagem</button></div><p class="tiny">Crie seus próprios personagens sem pedir autorização. Cada ficha pertence ao seu perfil nesta campanha.</p></div>
+    <div class="card" id="crCharacterFormBox"><h3 id="crEditorTitle">Criação de personagem</h3><p class="tiny" id="crEditorHint">Crie e personalize seu personagem. Você poderá alterar os dados depois.</p><form id="crCharacterForm">
+      <div class="grid2"><label>Nome do personagem<input name="name" class="big" required maxlength="100" placeholder="Ex.: Roberto Suezz"></label>
+      <label>Modelo da ficha<select name="kind"><option value="complete">D&D completo</option><option value="custom">Regras livres</option></select></label>
+      <label>Classe / profissão<input name="Classe" class="big" placeholder="Guerreiro"></label>
+      <label>Raça / origem<input name="Raça" class="big" placeholder="Draconato"></label>
+      <label>Nível<input name="Nível" type="number" class="big" min="1" max="100" value="1"></label>
+      <label>PV máximo (modo manual)<input name="PV máximo" type="number" class="big" min="1" value="10"></label>
+      <label>Classe de Armadura<input name="Classe de Armadura" type="number" class="big" value="10"></label>
+      <label>Deslocamento<input name="Deslocamento" class="big" value="9" placeholder="Metros"></label></div>
+      <h3 style="margin-top:17px">Atributos</h3>
+      <div class="grid3" id="crAttrs"></div>
+      <details class="cr12-group" open><summary>⚔ Identidade, aparência e dados de vida</summary>
+       <div class="grid2">
+        <label>Categoria do personagem<input name="pf_category" class="big" maxlength="70" value="Jogador" list="cr12Categories" placeholder="Jogador, Titã, Invocação..."><datalist id="cr12Categories"><option>Jogador</option><option>Aliado</option><option>NPC</option><option>Monstro</option><option>Invocação</option><option>Titã</option></datalist></label>
+        <label>Subclasse<input name="pf_subclass" class="big" maxlength="100" placeholder="Ex.: Campeão"></label>
+        <label>Antecedente<input name="pf_background" class="big" maxlength="100" placeholder="Ex.: Soldado"></label>
+        <label>Tendência<input name="pf_alignment" class="big" maxlength="100" placeholder="Ex.: Caótico e bom"></label>
+        <label>Dado de vida<select name="pf_hitDie" id="cr12HitDie"><option value="6">d6</option><option value="8" selected>d8</option><option value="10">d10</option><option value="12">d12</option><option value="20">d20 (personalizado)</option></select></label>
+        <label>Cálculo dos PV<select name="pf_hitPointMode" id="cr12HpMode"><option value="average">Automático pela média dos dados de vida</option><option value="roll">Rolar dados de vida (rolagens guardadas)</option><option value="manual">PV máximo manual</option></select></label>
+        <label>Inspiração<input type="number" name="pf_inspiration" class="big" min="0" max="99" value="0"></label>
+        <label>Dados de vida gastos<input type="number" name="pf_hitDiceSpent" class="big" min="0" max="100" value="0"></label>
+        <label>Visão no escuro (metros)<input type="number" name="pf_darkvision" class="big" min="0" max="500" value="0"></label>
+        <label>Velocidade de voo (metros, 0 se não voa)<input type="number" name="pf_flightSpeed" class="big" min="0" max="150" value="0" placeholder="Ex.: 18"></label>
+        <label>Ataques por ação de Ataque<input type="number" name="pf_attacksPerAction" class="big" min="1" max="6" value="1" title="Ataque Extra: informe 2, 3 ou mais quando sua classe permitir"></label>
+        <label>Sentidos especiais<input name="pf_senses" class="big" placeholder="Visão verdadeira, percepção às cegas..."></label>
+        <label>Pontos de vida temporários<input type="number" name="pf_tempHp" class="big" min="0" value="0"></label>
+       </div>
+       <p class="note" id="cr12HpPreview">PV automáticos: configure classe, Constituição e nível.</p>
+       <div class="grid2 cr12-images">
+        <label>🖼️ Retrato do personagem<input id="cr12PortraitFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="tiny">PNG/JPG/WebP/GIF até 4 MB</span><img id="cr12PortraitPreview" alt="Prévia do retrato" hidden></label>
+        <label>🎯 Imagem do token<input id="cr12TokenFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="tiny">Pode ser diferente do retrato.</span><img id="cr12TokenPreview" alt="Prévia do token" hidden></label>
+       </div>
+      </details>
+      <details class="cr12-group" open><summary>✦ Proficiências e perícias de D&D</summary>
+       <p class="tiny">Selecione cada perícia: sem proficiência, proficiente (+ bônus) ou especialista (+ dobro). Bônus de proficiência e perícias são calculados pelo nível e atributos.</p>
+       <div id="cr12Skills" class="cr12-skills"></div>
+       <h4>Testes de resistência proficientes</h4><div id="cr12Saves" class="cr12-saves"></div>
+       <div class="grid2">
+        <label>Armas proficientes (separe por vírgula)<input name="prof_weapons" placeholder="Simples, marciais, espadas longas"></label>
+        <label>Armaduras proficientes<input name="prof_armor" placeholder="Leves, médias, escudos"></label>
+        <label>Ferramentas proficientes<input name="prof_tools" placeholder="Ferramentas de ladrão, ferreiro"></label>
+        <label>Idiomas<input name="prof_languages" placeholder="Comum, Élfico, Dracônico"></label>
+       </div>
+      </details>
+      <details class="cr12-group" open><summary>◈ Recursos de classe e habilidades especiais</summary>
+       <p class="tiny">Adicione Fúria, pontos de feitiçaria, Ki/Foco, inspirações, usos de habilidades ou qualquer recurso de regras caseiras. Nenhum recurso depende de espaço de magia.</p>
+       <div class="row wrap"><button class="btn alt" type="button" id="cr12SuggestResources">Adicionar recursos sugeridos pela classe</button><button class="btn alt" type="button" id="cr12AddResource">＋ Recurso personalizado</button></div>
+       <div id="cr12ResourceRows"></div>
+       <label>Características passivas e traços de classe<textarea name="pf_features" placeholder="Ex.: Ataque Extra, Resistência Dracônica, Estilo de Combate..."></textarea></label>
+      </details>
+
+      <label>História e observações<textarea name="notes" placeholder="História do personagem, aparência, objetivos..."></textarea></label>
+      <div class="row"><button class="btn primary" id="cr12Submit" type="submit">✦ Criar personagem</button><button class="btn alt" type="button" id="crSaveDraft">Salvar rascunho neste dispositivo</button></div>
+      <div id="crDraftStatus" class="tiny"></div>
+    </form></div>
+   </section>
+   <section id="view-library" class="view"><div class="card"><h3>Biblioteca compartilhada da campanha</h3><p class="muted">Itens e habilidades criados por qualquer jogador ficam disponíveis para o grupo. Adicionar uma criação à ficha não a modifica para os demais.</p></div><div class="grid2"><div class="card"><h3>Armas e itens</h3><div id="crSharedItems"></div></div><div class="card"><h3>Magias e habilidades</h3><div id="crSharedAbilities"></div></div></div></section>
+  `;
+  main.appendChild(extra);
+  // Inserção junto ao inventário e às habilidades, sem sair da sessão.
+  const itemCreate=document.createElement('div');itemCreate.className='card';itemCreate.innerHTML=`<h3>＋ Criar arma ou item</h3><form id="crItemForm">
+   <div class="grid2"><label>Nome<input class="big" name="name" maxlength="120" required placeholder="Espada encantada"></label>
+   <label>Tipo<select name="type"><option value="weapon">Arma</option><option value="armor">Armadura</option><option value="shield">Escudo</option><option value="equipment">Equipável</option><option value="consumable">Consumível</option><option value="item">Objeto</option></select></label>
+   <label>Raridade<select name="rarity">${['Comum','Incomum','Raro','Super-raro','Épico','Lendário','Mítico'].map(x=>'<option>'+x+'</option>').join('')}</select></label>
+   <label>Dados de dano (arma)<input name="damageDice" class="big" placeholder="1d8"></label>
+   <label>CA (armadura / escudo)<input name="armorClass" type="number" class="big" min="0" placeholder="16"></label>
+   <label>Efeito (consumível)<select name="effect"><option value="none">Sem efeito automático</option><option value="heal">Cura</option><option value="damage">Dano</option><option value="resource">Recurso/mana</option></select></label>
+   <label>Dados do efeito<input class="big" name="dice" placeholder="2d4+2"></label></div>
+   <label>Descrição<textarea name="description" placeholder="Propriedades, requisitos, efeitos especiais..."></textarea></label>
+   <button type="submit" class="btn primary">Criar e adicionar ao inventário</button>
+   </form>`;
+  document.querySelector('#view-bag').appendChild(itemCreate);
+  const abilityCreate=document.createElement('div');abilityCreate.className='card';abilityCreate.innerHTML=`<h3>✦ Criar magia ou habilidade</h3><form id="crAbilityForm">
+   <div class="grid2"><label>Nome<input name="name" class="big" required maxlength="120" placeholder="Tempestade elemental"></label>
+   <label>Tipo<select name="kind"><option value="spell">Magia</option><option value="technique">Técnica</option><option value="ability">Habilidade</option></select></label>
+   <label>Recurso usado<input name="resource" class="big" placeholder="Mana atual"></label>
+   <label>Custo<input name="cost" class="big" value="0" placeholder="5"></label>
+   <label>Dados<input name="dice" class="big" placeholder="2d8+{Mod Inteligência}"></label>
+   <label>Efeito<select name="effect"><option value="none">Apenas registrar</option><option value="damage">Dano</option><option value="heal">Cura</option><option value="resource">Recuperar recurso</option></select></label>
+   <label>Usos por descanso<input name="uses" class="big" type="number" min="0" value="0"></label></div>
+   <label>Descrição<textarea name="description" placeholder="Alcance, componentes, efeitos especiais..."></textarea></label>
+   <button class="btn primary" type="submit">Criar e aprender habilidade</button></form>`;
+  document.querySelector('#view-magic').appendChild(abilityCreate);
+  // Regras de criação são locais ao formulário; nunca alterar campos do mestre diretamente sem servidor.
+  const attrList=['Força','Destreza','Constituição','Inteligência','Sabedoria','Carisma'];
+  document.getElementById('crAttrs').innerHTML=attrList.map(x=>`<label>${x}<input class="big" name="${x}" type="number" min="1" max="50" value="10"></label>`).join('');
+  const draftKey='cronaris_draft_'+token.slice(0,10);
+  let cr12Mode='create';
+  const cr12ClassDice={'bárbaro':12,'barbaro':12,'guerreiro':10,'paladino':10,'patrulheiro':10,'monge':8,'ladino':8,'bardo':8,'clérigo':8,'clerigo':8,'druida':8,'bruxo':8,'artífice':8,'artifice':8,'mago':6,'feiticeiro':6};
+  const cr12SkillList=Object.keys(SKILLS);
+  const cr12Skills=document.getElementById('cr12Skills'),cr12Saves=document.getElementById('cr12Saves');
+  cr12Skills.innerHTML=cr12SkillList.map(sk=>`<label>${esc(sk)} <small>${esc(SKILLS[sk])}</small><select name="skill:${esc(sk)}"><option value="">—</option><option value="proficient">Proficiente</option><option value="expert">Especialista</option></select></label>`).join('');
+  cr12Saves.innerHTML=attrList.map(k=>`<label><input type="checkbox" name="save:${esc(k)}"> ${esc(k)}</label>`).join('');
+  const cr12Resources=document.getElementById('cr12ResourceRows');
+  function cr12ResourceRow(res={}){const row=document.createElement('div');row.className='cr12-resource-row';row.innerHTML=`<label class="grow">Nome<input data-res="name" maxlength="100" value="${esc(res.name||'')}" placeholder="Ex.: Fúria"></label><label>Atual<input data-res="current" type="number" min="0" value="${Number(res.current??res.max??1)||0}"></label><label>Máximo<input data-res="max" type="number" min="0" value="${Number(res.max??1)||0}"></label><label>Recuperação<select data-res="recharge"><option value="short">Descanso curto</option><option value="long">Descanso longo</option><option value="turn">Por turno</option><option value="manual">Manual</option></select></label><button type="button" class="btn alt" data-remove-resource title="Remover recurso">×</button>`;
+    row.querySelector('[data-res="recharge"]').value=res.recharge||'long';cr12Resources.appendChild(row);return row;}
+  document.getElementById('cr12AddResource').onclick=()=>cr12ResourceRow({name:'',current:1,max:1});
+  document.getElementById('cr12SuggestResources').onclick=()=>{
+    const f=document.getElementById('crCharacterForm');const clas=(f.elements.namedItem('Classe')?.value||'').trim().toLowerCase(),lv=Number(f.elements.namedItem('Nível')?.value)||1;
+    const cha=Number(f.elements.namedItem('Carisma')?.value)||10;
+    const defs=clas==='bárbaro'||clas==='barbaro'?[{name:'Fúria',max:lv<3?2:lv<6?3:lv<12?4:lv<17?5:6,recharge:'long'}]:clas==='monge'&&lv>=2?[{name:'Ki / Foco',max:lv,recharge:'short'}]:clas==='feiticeiro'&&lv>=2?[{name:'Pontos de feitiçaria',max:lv,recharge:'long'}]:clas==='bardo'?[{name:'Inspiração de Bardo',max:Math.max(1,Math.floor((cha-10)/2)),recharge:lv>=5?'short':'long'}]:clas==='guerreiro'?[{name:'Retomar o fôlego',max:1,recharge:'short'}]:[];
+    if(!defs.length){flash('Esta classe não tem sugestão pronta. Use recurso personalizado.');return;}
+    for(const r of defs)if(![...cr12Resources.querySelectorAll('[data-res="name"]')].some(x=>x.value.toLowerCase()===r.name.toLowerCase()))cr12ResourceRow({...r,current:r.max});
+  };
+  cr12Resources.addEventListener('click',e=>{if(e.target.closest('[data-remove-resource]'))e.target.closest('.cr12-resource-row')?.remove()});
+  function crDraft(){const form=document.getElementById('crCharacterForm');const d=Object.fromEntries(new FormData(form));
+    const fields={};for(const label of ['Classe','Nível','Raça','PV máximo','Classe de Armadura','Deslocamento',...attrList])fields[label]=d[label];
+    const profile={};for(const [k,v] of Object.entries(d))if(k.startsWith('pf_'))profile[k.slice(3)]=v;
+    const skills={},saves={};for(const k of cr12SkillList){const val=d['skill:'+k];if(val)skills[k]=val==='expert'?'expert':true;}
+    for(const k of attrList)if(form.elements.namedItem('save:'+k)?.checked)saves[k]=true;
+    const proficiencies={skills,saves};for(const k of ['weapons','armor','tools','languages'])proficiencies[k]=String(d['prof_'+k]||'').split(',').map(x=>x.trim()).filter(Boolean);
+    const classResources=[...cr12Resources.querySelectorAll('.cr12-resource-row')].map((row,i)=>({id:'classres_'+i,name:row.querySelector('[data-res="name"]').value.trim(),current:Number(row.querySelector('[data-res="current"]').value)||0,max:Number(row.querySelector('[data-res="max"]').value)||0,recharge:row.querySelector('[data-res="recharge"]').value})).filter(x=>x.name);
+    return {name:d.name,kind:d.kind,fields,profile,proficiencies,classResources,spellSlots:(window.cr13ReadSpellSlots?.()||{}),notes:d.notes||''};
+  }
+  function cr12ProfileFill(data){const form=document.getElementById('crCharacterForm');const f=data.fields||{},profile=data.profile||{},profs=data.proficiencies||{};
+    for(const [k,v] of Object.entries({...f,name:data.name,kind:data.kind,notes:data.notes})){
+      const x=form.elements.namedItem(k);if(x&&typeof v!=='object')x.value=v??'';
+    }
+    for(const [k,v] of Object.entries(profile)){const x=form.elements.namedItem('pf_'+k);if(x&&typeof v!=='object')x.value=v??'';}
+    for(const k of cr12SkillList){const x=form.elements.namedItem('skill:'+k);if(x)x.value=profs.skills?.[k]==='expert'?'expert':profs.skills?.[k]?'proficient':'';}
+    for(const k of attrList){const x=form.elements.namedItem('save:'+k);if(x)x.checked=!!profs.saves?.[k];}
+    for(const k of ['weapons','armor','tools','languages']){const x=form.elements.namedItem('prof_'+k);if(x)x.value=(profs[k]||[]).join(', ');}
+    cr12Resources.innerHTML='';for(const r of data.classResources||[])cr12ResourceRow(r);
+    window.cr13FillSpellSlots?.(data.spellSlots||{});
+    cr12HpPreview();
+  }
+  function cr12HpPreview(){const d=crDraft();const clas=String(d.fields.Classe||'').trim().toLowerCase();const lv=Math.max(1,Number(d.fields['Nível'])||1);
+    const die=Number(d.profile.hitDie)||cr12ClassDice[clas]||8;
+    const con=Math.floor(((Number(d.fields.Constituição)||10)-10)/2);
+    const mode=d.profile.hitPointMode||'average';const estimate=Math.max(1,die+con)+(lv-1)*Math.max(1,Math.floor(die/2)+1+con);
+    document.getElementById('cr12HpPreview').textContent=mode==='manual'?`PV manual: ${d.fields['PV máximo']||10}.`:
+       mode==='roll'?`PV rolados: d${die}, nível ${lv}, CON ${con>=0?'+':''}${con}; os dados são lançados e guardados ao salvar.`:
+       `PV pela média: ${estimate} (d${die}; nível ${lv}; mod. CON ${con>=0?'+':''}${con}). Use modo manual para regras caseiras.`;
+  }
+  document.getElementById('crCharacterForm').addEventListener('input',e=>{if(e.target.closest('#crCharacterForm'))cr12HpPreview()});
+  const cr12ClassInput=document.getElementById('crCharacterForm').elements.namedItem('Classe');
+  cr12ClassInput.addEventListener('change',()=>{const die=cr12ClassDice[cr12ClassInput.value.trim().toLowerCase()];if(die)document.getElementById('cr12HitDie').value=String(die);cr12HpPreview()});
+  async function cr12UploadFile(inputId,role){const inp=document.getElementById(inputId),file=inp.files?.[0];if(!file)return;
+    if(file.size>4*1024*1024)throw Error('Imagem excede 4 MB.');
+    if(!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type))throw Error('Use uma imagem PNG/JPEG/WebP/GIF.');
+    const encoded=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(Error('Erro ao ler imagem.'));r.readAsDataURL(file)});
+    await request('/api/player/upload','POST',{role,mime:file.type,data:encoded});inp.value='';state.revision=-1;await update();
+  }
+  for(const [inputId,previewId] of [['cr12PortraitFile','cr12PortraitPreview'],['cr12TokenFile','cr12TokenPreview']]){
+    document.getElementById(inputId).addEventListener('change',e=>{const file=e.target.files?.[0],prev=document.getElementById(previewId);if(!file){prev.hidden=true;return;}prev.src=URL.createObjectURL(file);prev.hidden=false;});
+  }
+  function cr12SetMode(mode){cr12Mode=mode;const editing=mode==='edit';document.getElementById('crEditorTitle').textContent=editing?'Editar personagem atual':'Criar personagem';document.getElementById('cr12Submit').textContent=editing?'✓ Salvar alterações na ficha':'✦ Criar personagem';document.getElementById('crEditorHint').textContent=editing?'Suas alterações são sincronizadas com o mestre. O retrato e o token são opcionais.':'Você poderá voltar aqui para alterar atributos, proficiências e recursos.';}
+
+  let draftRaw=null;try{draftRaw=localStorage.getItem(draftKey)}catch{}
+  if(draftRaw){try{cr12ProfileFill(JSON.parse(draftRaw));document.getElementById('crDraftStatus').textContent='Rascunho local recuperado.';}catch{}}
+  cr12HpPreview();
+  document.getElementById('crSaveDraft').onclick=()=>{try{localStorage.setItem(draftKey,JSON.stringify(crDraft()));flash('Rascunho salvo neste dispositivo.')}catch{flash('Armazenamento local indisponível.',true)}};
+  document.getElementById('crCharacterForm').onsubmit=async e=>{e.preventDefault();const data=crDraft();const submit=document.getElementById('cr12Submit');submit.disabled=true;
+    try{await action(cr12Mode==='edit'?'profile_update':'create_character',data);
+      await cr12UploadFile('cr12PortraitFile','portrait');await cr12UploadFile('cr12TokenFile','token');
+      try{localStorage.removeItem(draftKey)}catch{}
+      flash(cr12Mode==='edit'?'Ficha atualizada e sincronizada.':'Personagem criado!');setTab('ficha');
+    }catch(err){flash('Não foi possível concluir: '+err.message,true);try{localStorage.setItem(draftKey,JSON.stringify(data))}catch{}}
+    finally{submit.disabled=false}
+  };
+  document.getElementById('crEditCharacter').onclick=()=>{const snap=state.data?.snapshot;if(!snap){flash('Crie ou escolha um personagem primeiro.',true);return;}
+    cr12SetMode('edit');cr12ProfileFill(snap);setTab('create');document.getElementById('crCharacterFormBox').scrollIntoView({behavior:'smooth'});
+  };
+  document.getElementById('crNewCharacter').onclick=()=>{cr12SetMode('create');document.getElementById('crCharacterForm').reset();cr12Resources.innerHTML='';cr12HpPreview();document.getElementById('crCharacterFormBox').scrollIntoView({behavior:'smooth'});};
+  document.getElementById('crCharacterSelect').onchange=async e=>{try{await request('/api/player/select','POST',{characterId:e.target.value});state.revision=-1;await update();setTab('ficha');}catch(err){flash(err.message,true)}};
+  const formPayload=id=>Object.fromEntries(new FormData(document.getElementById(id)));
+  document.getElementById('crItemForm').onsubmit=async e=>{e.preventDefault();if(!state.data?.snapshot){flash('Crie um personagem primeiro.',true);return}await action('create_item',{content:formPayload('crItemForm')}).then(()=>{e.target.reset();}).catch(()=>{})};
+  document.getElementById('crAbilityForm').onsubmit=async e=>{e.preventDefault();if(!state.data?.snapshot){flash('Crie um personagem primeiro.',true);return}await action('create_ability',{content:formPayload('crAbilityForm')}).then(()=>{e.target.reset();}).catch(()=>{})};
+  const setTabBase=setTab;
+  setTab=function(tab){setTabBase(tab);if(tab==='create'||tab==='library'){
+    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+    document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+tab));
+    text('viewTitle',tab==='create'?'Meus personagens':'Biblioteca compartilhada');
+    if(tab==='library')crRenderLibrary();
+  }};
+  document.querySelectorAll('.nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+  function crRenderLibrary(){const lib=state.data?.library||{items:[],abilities:[]};
+    document.getElementById('crSharedItems').innerHTML=(lib.items||[]).map(i=>`<div class="item"><div class="grow"><b>${esc(i.name)}</b><small>${esc(i.type||'Item')} · ${esc(i.rarity||'')}</small>${i.description?`<small>${esc(i.description)}</small>`:''}</div><button class="btn alt" data-cr-take="${esc(i.id)}">Adicionar</button></div>`).join('')||'<p class="muted">Nenhum item compartilhado ainda.</p>';
+    document.getElementById('crSharedAbilities').innerHTML=(lib.abilities||[]).map(a=>`<div class="item"><div class="grow"><b>${esc(a.name)}</b><small>${esc(a.kind||'Habilidade')}</small>${a.description?`<small>${esc(a.description)}</small>`:''}</div><button class="btn alt" data-cr-learn="${esc(a.id)}">Aprender</button></div>`).join('')||'<p class="muted">Nenhuma magia compartilhada ainda.</p>';
+  }
+  function crRenderCharacters(){const selector=document.getElementById('crCharacterSelect');const chars=state.data?.characters||[];
+    const selected=state.data?.snapshot?.characterId||'';
+    selector.innerHTML='<option value="">Selecione seu personagem</option>'+chars.map(c=>`<option value="${esc(c.id)}" ${c.id===selected?'selected':''}>${esc(c.name)}</option>`).join('');
+    if(!state.data?.snapshot){document.getElementById('crCharacterFormBox').style.display='block';}
+  }
+
+  const cr12OldRenderSheet=renderSheet;
+  renderSheet=function(){cr12OldRenderSheet();const snap=state.data?.snapshot;if(!snap)return;
+    document.getElementById('cr12SheetExtra')?.remove();
+    const p=snap.profile||{},h=snap.hitDice||{},level=Math.max(1,Number(fieldVal(snap,'Nível'))||1),prof=2+Math.floor((level-1)/4),
+          percSkill=(snap.proficiencies?.skills?.Percepção),perception=mod(fieldVal(snap,'Sabedoria'))+(percSkill?prof*(percSkill==='expert'?2:1):0);
+    const resources=(snap.classResources||[]).map(r=>`<div class="cr12-statline"><strong>${esc(r.name)}</strong><span>${Number(r.current)||0} / ${Number(r.max)||0} · ${r.recharge==='short'?'Descanso curto':r.recharge==='long'?'Descanso longo':r.recharge==='turn'?'Turno':'Manual'}</span></div>`).join('');
+    const el=document.createElement('div');el.id='cr12SheetExtra';el.innerHTML=`<div class="card"><div class="row"><h3 class="grow">◈ Identidade e recursos</h3><button class="btn primary" id="cr12EditFromSheet">✎ Editar ficha</button></div>
+      <div class="grid3"><div class="stat"><span>Categoria</span><strong>${esc(p.category||'Jogador')}</strong></div><div class="stat"><span>Inspiração</span><strong>${Number(p.inspiration)||0}</strong></div><div class="stat"><span>Percepção passiva</span><strong>${10+perception}</strong></div><div class="stat"><span>Visão no escuro</span><strong>${Number(p.darkvision)||0} m</strong></div><div class="stat"><span>Dados de vida</span><strong>${Math.max(0,(Number(h.total)||level)-(Number(h.spent)||0))} / ${Number(h.total)||level} d${Number(h.die)||8}</strong></div><div class="stat"><span>Proficiência</span><strong>+${prof}</strong></div></div>
+      ${p.senses?`<p><b>Sentidos:</b> ${esc(p.senses)}</p>`:''}${p.features?`<p style="white-space:pre-wrap"><b>Traços e habilidades passivas:</b> ${esc(p.features)}</p>`:''}
+      <h3>Recursos de classe e usos</h3>${resources||'<p class="muted">Nenhum recurso de classe cadastrado. Adicione Fúria, Ki/Foco, pontos de feitiçaria e outros recursos em Editar ficha.</p>'}
+      <div class="tiny">O jogador pode editar diretamente os usos atuais, máximos e regras de recuperação em Editar ficha.</div></div>`;
+    document.getElementById('sheetFields').prepend(el);
+    document.getElementById('cr12EditFromSheet').onclick=()=>document.getElementById('crEditCharacter').click();
+    if(snap.tokenMediaId){mediaUrl(snap.tokenMediaId).then(url=>{
+      if(!url||!el.isConnected)return;const x=document.createElement('img');x.src=url;x.alt='Imagem do token';x.className='cr12-sheet-token';el.querySelector('.card .row')?.prepend(x);
+    }).catch(()=>{});}
+  };
+
+  // Ações livres, em vez de solicitações ao mestre.
+  const abilitiesOriginal=renderAbilities;
+  renderAbilities=function(){abilitiesOriginal();const place=document.getElementById('abilities');
+    place.querySelectorAll('[data-ability]').forEach(b=>{
+      b.textContent='Usar agora'; b.setAttribute('data-cr-use-ability',b.dataset.ability);b.removeAttribute('data-ability');
+    });
+  };
+  const inventoryOriginal=renderInventory;
+  renderInventory=function(){inventoryOriginal();document.getElementById('items').querySelectorAll('[data-use]').forEach(b=>{
+    b.textContent='Usar agora';b.dataset.crUseItem=b.dataset.use;delete b.dataset.use;
+  })};
+  // Corrige o mapa móvel e usa imagens verdadeiras dos tokens, quando disponíveis.
+  const art=document.getElementById('mapArt'),box=document.getElementById('mapBox');
+  let lastSceneId='',artMediaId='',imageGeneration=0;
+  function crRenderMap(){const scene=state.data?.scene;
+    if(!scene){document.getElementById('mapEmpty').style.display='block';art.style.display='none';text('mapName','Aguardando mapa público do mestre');return;}
+    text('mapName',scene.name||'Mapa');document.getElementById('mapEmpty').style.display='none';art.style.display='block';
+    const key=(scene.mapId||'')+':'+(scene.mediaId||'');
+    if(key!==lastSceneId){lastSceneId=key;state.mapZoom=1;state.mapX=0;state.mapY=0;}
+    const change=scene.mediaId!==artMediaId;artMediaId=scene.mediaId||'';
+    const source=artMediaId;
+    if(change){const seq=++imageGeneration;mediaUrl(source).then(url=>{
+      if(seq!==imageGeneration)return;
+      let el=document.getElementById('mapImage');
+      const video=!!scene.mediaType?.startsWith('video/');
+      if((video&&el.tagName!=='VIDEO')||(!video&&el.tagName!=='IMG')){
+        const next=document.createElement(video?'video':'img');next.id='mapImage';el.replaceWith(next);el=next;
+      }
+      if(!url){el.style.display='none';art.style.background='#252e29';}
+      else{
+        el.style.display='block';el.src=url;
+        if(video){el.autoplay=true;el.loop=true;el.muted=true;el.playsInline=true;el.play().catch(()=>{})}
+        el.onload=el.onloadedmetadata=crLayoutMap;
+      }
+      crLayoutMap();
+    }).catch(()=>{crLayoutMap()})}
+    crLayoutMap();
+    const s=state.data?.snapshot;
+    const own=s?.characterId;
+    const tokLayer=document.getElementById('mapTokens');
+    tokLayer.innerHTML=(scene.tokens||[]).map(t=>{
+      const editable=t.characterId===own;
+      const sizeRatio=Number(t.sizeRatio)||((Number(t.size)||42)/Math.max(1,Number(scene.artWidth)||1000));
+      const sz=Math.max(5,Math.min(128,sizeRatio*Math.max(1,art.clientWidth)));
+      return `<span class="maptoken crToken ${t.shape==='square'?'square':''} ${editable?'crOwn':''}" data-crtok="${esc(t.id)}" ${editable?'data-cr-own="1"':''} title="${esc(t.name)}" style="left:${Number(t.x)||0}%;top:${Number(t.y)||0}%;width:${sz}px;height:${sz}px;pointer-events:${editable?'auto':'none'}"><span class="crTokenAvatar" data-portrait="${esc(t.portraitMediaId||'')}">${esc((t.name||'?').slice(0,1))}</span><small>${esc(t.name)}</small></span>`;
+    }).join('');
+    const pins=document.getElementById('mapPins');
+    pins.innerHTML=(scene.pins||[]).map(p=>`<span class="mappin" title="${esc(p.name)}" style="left:${Number(p.x)||0}%;top:${Number(p.y)||0}%"></span>`).join('');
+    for(const holder of tokLayer.querySelectorAll('[data-portrait]')){
+      const id=holder.dataset.portrait;if(!id)continue;
+      mediaUrl(id).then(url=>{if(url&&holder.isConnected){const img=document.createElement('img');img.src=url;img.alt='Retrato do token';holder.replaceChildren(img)}}).catch(()=>{});
+    }
+    requestAnimationFrame(()=>{mapFog();});
+  }
+  function crLayoutMap(){if(art.style.display==='none')return;
+    const img=document.getElementById('mapImage');const b=box.getBoundingClientRect();
+    if(!b.width||!b.height)return;
+    let ratio=1.45;
+    if(img?.naturalWidth&&img?.naturalHeight)ratio=img.naturalWidth/img.naturalHeight;
+    else if(img?.videoWidth&&img?.videoHeight)ratio=img.videoWidth/img.videoHeight;
+    let w=b.width*.96,h=w/ratio;
+    if(h>b.height*.93){h=b.height*.93;w=h*ratio}
+    art.style.width=Math.max(1,w)+'px';art.style.height=Math.max(1,h)+'px';
+    art.style.transform=`translate(${state.mapX}px,${state.mapY}px) scale(${state.mapZoom})`;
+    requestAnimationFrame(()=>mapFog());
+  }
+  // O mapa tem transformações próprias; nenhuma alteração de câmera é transmitida ao mestre.
+  drawMap=async function(){crRenderMap()};
+  document.getElementById('mapReset').onclick=()=>{state.mapZoom=1;state.mapX=state.mapY=0;crLayoutMap()};
+  const pointers=new Map();let gesture=null;
+  // Substitui handlers antigos clonando o contêiner e mantendo o conteúdo.
+  const oldBox=box;const clone=oldBox.cloneNode(true);oldBox.replaceWith(clone);
+  // IDs do mapa agora se referem ao clone; preservar children e estilos.
+  // Em seguida realocar as referências usadas pelo renderizador.
+  // Nota: render usa variáveis 'art' para layer e consulta mapBox pelo ID.
+  // Os elementos clonados são reconstruídos uma vez, com a referência visual correta.
+  const b2=document.getElementById('mapBox');
+  const stageArt=document.getElementById('mapArt');
+  // Manter stageArt em art via substituição se necessário.
+  // A clonagem preserva valores e novos eventos; imagens passam a ser carregadas aqui.
+  // atualizar a variável de renderização é necessário, por isso a clonagem é revertida abaixo.
+  b2.replaceWith(oldBox); // handlers antigos não podem ser desregistrados, então paramos propagação em capture.
+  oldBox.addEventListener('pointerdown',e=>{
+    if(!state.data?.scene)return;
+    e.stopImmediatePropagation();e.preventDefault();oldBox.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    const target=e.target.closest('[data-cr-own]');
+    if(target&&pointers.size===1){
+      gesture={type:'token',tokenId:target.dataset.crtok,element:target};
+      target.style.zIndex='5';
+    }else if(pointers.size===2){
+      const ps=[...pointers.values()];gesture={type:'pinch',distance:Math.hypot(ps[1].x-ps[0].x,ps[1].y-ps[0].y),zoom:state.mapZoom};
+    }else{gesture={type:'pan',x:e.clientX,y:e.clientY,ox:state.mapX,oy:state.mapY}}
+  },true);
+  oldBox.addEventListener('pointermove',e=>{
+    if(!pointers.has(e.pointerId)||!gesture)return;
+    e.stopImmediatePropagation();e.preventDefault();pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===2){const ps=[...pointers.values()];
+      if(gesture.type!=='pinch')gesture={type:'pinch',distance:Math.hypot(ps[1].x-ps[0].x,ps[1].y-ps[0].y),zoom:state.mapZoom};
+      state.mapZoom=Math.min(4,Math.max(.45,gesture.zoom*Math.hypot(ps[1].x-ps[0].x,ps[1].y-ps[0].y)/Math.max(5,gesture.distance)));crLayoutMap();return;
+    }
+    if(gesture.type==='pan'){state.mapX=gesture.ox+e.clientX-gesture.x;state.mapY=gesture.oy+e.clientY-gesture.y;crLayoutMap()}
+    if(gesture.type==='token'){
+      const r=art.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      const x=Math.max(0,Math.min(100,100*(e.clientX-r.left)/r.width));
+      const y=Math.max(0,Math.min(100,100*(e.clientY-r.top)/r.height));
+      gesture.x=x;gesture.y=y;gesture.element.style.left=x+'%';gesture.element.style.top=y+'%';
+      if(typeof window.cr18PreviewMove==='function')window.cr18PreviewMove(gesture.tokenId,x,y);
+    }
+  },true);
+  function endPointer(e){if(!pointers.has(e.pointerId))return;
+    e.stopImmediatePropagation();e.preventDefault();pointers.delete(e.pointerId);
+    if(gesture?.type==='token'&&Number.isFinite(gesture.x)&&!pointers.size){
+      action('move',{tokenId:gesture.tokenId,x:gesture.x,y:gesture.y}).catch(()=>{drawMap()});
+    }
+    if(typeof window.cr18ClearPreview==='function')window.cr18ClearPreview();
+    if(!pointers.size)gesture=null;else if(pointers.size===1){const p=[...pointers.values()][0];gesture={type:'pan',x:p.x,y:p.y,ox:state.mapX,oy:state.mapY}}
+  }
+  oldBox.addEventListener('pointerup',endPointer,true);oldBox.addEventListener('pointercancel',endPointer,true);
+  oldBox.addEventListener('wheel',e=>{e.stopImmediatePropagation();e.preventDefault();state.mapZoom=Math.min(4,Math.max(.45,state.mapZoom*(e.deltaY<0?1.12:.88)));crLayoutMap()},{passive:false,capture:true});
+  // Pan, zoom e movimento por toque; elementos invisíveis não recebem interação.
+  window.addEventListener('resize',()=>{if(state.tab==='map')crRenderMap()});
+  // Alvos selecionados visualmente. Evita prompts nativos que não funcionam bem em celulares.
+  const magicTarget=document.createElement('div');magicTarget.className='card';
+  magicTarget.innerHTML='<h3>🎯 Alvo da magia ou habilidade</h3><select class="big" id="crTargetMagic" aria-label="Alvo da magia"><option value="">Sem alvo · Apenas rolagem / efeito próprio</option></select><p class="tiny">Escolha um token visível quando a habilidade provocar dano, cura ou condições.</p>';
+  document.querySelector('#view-magic').insertBefore(magicTarget,document.querySelector('#abilities'));
+  const itemTarget=document.createElement('div');itemTarget.className='card';
+  itemTarget.innerHTML='<h3>🎯 Alvo do item ou arma</h3><select class="big" id="crTargetItem" aria-label="Alvo do item"><option value="">Meu personagem / sem alvo</option></select>';
+  document.querySelector('#view-bag').insertBefore(itemTarget,document.querySelector('#items'));
+  function crUpdateTargets(){for(const id of ['crTargetMagic','crTargetItem']){
+    const select=document.getElementById(id);if(!select)return;
+    const previous=select.value;const own=state.data?.snapshot?.characterId;
+    const options=(state.data?.scene?.tokens||[]).filter(x=>x.id);
+    select.innerHTML='<option value="">'+(id==='crTargetMagic'?'Sem alvo · Apenas rolagem / efeito próprio':'Meu personagem / sem alvo')+'</option>'+options.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}${t.characterId===own?' (você)':''}</option>`).join('');
+    if(options.some(x=>x.id===previous))select.value=previous;
+  }}
+  function crSelectTarget(kind='magic'){return document.getElementById(kind==='item'?'crTargetItem':'crTargetMagic')?.value||'';}
+  crUpdateTargets();
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-cr-use-ability],[data-cr-use-item],[data-cr-take],[data-cr-learn]');if(!b)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    try{b.disabled=true;
+      if(b.dataset.crUseAbility){const target=crSelectTarget();if(target!==null)await action('ability',{abilityId:b.dataset.crUseAbility,target});}
+      if(b.dataset.crUseItem){const target=crSelectTarget('item');if(target!==null)await action('use',{stackId:b.dataset.crUseItem,target});}
+      if(b.dataset.crTake)await action('take_item',{id:b.dataset.crTake});
+      if(b.dataset.crLearn)await action('learn',{id:b.dataset.crLearn});
+    }catch(err){flash(err.message,true)}finally{b.disabled=false}
+  },true);
+  let crRollSeen=null,crRollTimer=null;
+  const crOverlay=document.createElement('div');crOverlay.id='crRollHud';crOverlay.style.display='none';document.body.append(crOverlay);
+  function crPresentRoll(){
+    const recent=state.data?.rolls||[];const last=recent[recent.length-1];if(!last)return;
+    if(last.id===crRollSeen)return;crRollSeen=last.id;
+    crOverlay.innerHTML=`<div class="row" style="justify-content:space-between"><b>🎲 Nova rolagem</b><button class="btn alt" id="crCloseRoll" aria-label="Fechar notificação">✕</button></div><div>${esc(last.playerName)} · ${last.public?'Pública':'Privada'}</div><strong>${esc(last.expression)} = ${esc(last.total)}</strong><small>${esc(last.details)}</small>`;
+    crOverlay.style.display='block';crOverlay.querySelector('#crCloseRoll').onclick=()=>{crOverlay.style.display='none'};
+    clearTimeout(crRollTimer);crRollTimer=setTimeout(()=>{crOverlay.style.display='none'},7500);
+  }
+  const oldUpdate=update;
+  update=async function(){const old=state.revision;await oldUpdate();
+    if(crRollSeen===null)crRollSeen=(state.data?.rolls||[]).slice(-1)[0]?.id||'';
+    else if(state.revision!==old)crPresentRoll();
+    if(state.revision!==old){
+    crRenderCharacters();crRenderLibrary();crUpdateTargets();
+    try{localStorage.setItem('cronaris_cache_'+token.slice(0,10),JSON.stringify(state.data))}catch{}
+  }};
+  clearInterval(tick);tick=setInterval(update,1400);
+  // O jogador consegue consultar seu último estado salvo mesmo sem conexão,
+  // porém ações compartilhadas exigem servidor para evitar combate divergente.
+  try{const cache=JSON.parse(localStorage.getItem('cronaris_cache_'+token.slice(0,10))||'null');
+    if(cache){state.data=cache;state.revision=-1;renderSheet();renderInventory();renderAbilities();renderNotes();crRenderCharacters();crRenderLibrary()}
+  }catch{}
+  crRenderCharacters();
+  if(!state.data?.snapshot)setTab('create');
+})();
+
+</script>
+<script>
+/* Cronaris Jogador V1.4 — Criadores especializados; não depende de bibliotecas externas. */
+'use strict';
+(function(){
+  document.title='Cronaris · Jogador V1.3';
+  const css=document.createElement('style');css.textContent=`
+   .cr13-card{border:1px solid #66583b;background:#1d251f;padding:17px;border-radius:13px;margin:15px 0}
+   .cr13-card h3{font:700 21px Georgia;color:#f1cf91;margin:0 0 10px}
+   .cr13-card h4{color:#dbbb86;font:700 16px Georgia;margin:17px 0 10px}
+   .cr13-form label{display:flex!important;flex-direction:column;gap:5px;color:#e5d4b8;min-width:0}
+   .cr13-form input:not([type=checkbox]),.cr13-form select,.cr13-form textarea{width:100%;min-width:0;background:#101914;color:#f1e6d4;border:1px solid #726647;border-radius:8px;padding:10px}
+   .cr13-form input[type=checkbox]{margin-right:6px;accent-color:#bda36c}
+   .cr13-form label.cr13-check{display:flex!important;align-items:center;flex-direction:row;gap:8px;padding:8px 0}
+   .cr13-form [hidden],.cr13-form .cr13-group[hidden]{display:none!important}
+   .cr13-choices{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+   .cr13-help{color:#bcb49f;font-size:12px;margin:7px 0 14px}
+   .cr13-damage-row{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:center;background:#182018;padding:9px;margin:8px 0;border:1px solid #4a4d3b;border-radius:9px}
+   .cr13-damage-row input,.cr13-damage-row select{width:100%}
+   .cr13-result{border-left:3px solid #c9a96c;background:#2a291e;padding:10px;margin:8px 0}
+   .cr13-detail{font-size:12px;color:#bdb8a5;line-height:1.6;margin-top:6px}
+   .cr13-tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+   .cr13-tags span{background:#413c2a;color:#eed9ad;border-radius:6px;padding:3px 7px;font-size:11px}
+   .cr13-views{scroll-margin-top:120px}
+   .cr13-actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+   @media(max-width:650px){.cr13-damage-row{grid-template-columns:1fr 1fr}.cr13-form .grid2{display:grid;grid-template-columns:1fr}}
+  `;document.head.appendChild(css);
+  document.querySelector('#crItemForm')?.closest('.card')?.setAttribute('hidden','');
+  document.querySelector('#crAbilityForm')?.closest('.card')?.setAttribute('hidden','');
+  const itemTypes={weapon:'Arma',armor:'Armadura',shield:'Escudo',equipment:'Equipável',consumable:'Consumível',tool:'Ferramenta',item:'Objeto'};
+  const abilityKinds={spell:'Magia',technique:'Técnica marcial',class:'Habilidade de classe',passive:'Habilidade passiva',ability:'Habilidade livre'};
+  const stats=['Força','Destreza','Constituição','Inteligência','Sabedoria','Carisma','Nenhum'];
+  const damageTypes=['Cortante','Perfurante','Concussão','Fogo','Frio','Elétrico','Ácido','Veneno','Necrótico','Radiante','Psíquico','Trovejante','Energia','Outro'];
+  const schools=['Abjuração','Adivinhação','Conjuração','Encantamento','Evocação','Ilusão','Necromancia','Transmutação','Outra'];
+  const q=(root,sel)=>root.querySelector(sel);
+  const esc13=v=>esc(String(v??''));
+  const selectOpts=(items, selected)=>items.map(([value,label])=>`<option value="${esc13(value)}" ${String(value)===String(selected)?'selected':''}>${esc13(label)}</option>`).join('');
+  const options=(items,selected)=>selectOpts(items.map(x=>Array.isArray(x)?x:[x,x]),selected);
+  const label=(title,name,type='text',placeholder='',value='')=>`<label>${title}<input type="${type}" name="${name}" value="${esc13(value)}" placeholder="${esc13(placeholder)}" ${type==='number'?'step="any"':''}></label>`;
+  const chooser=(title,name,items,value)=>`<label>${title}<select name="${name}">${options(items,value)}</select></label>`;
+  const checkbox=(labelText,name,checked)=>`<label class="cr13-check"><input type="checkbox" name="${name}" ${checked?'checked':''}> ${labelText}</label>`;
+  const itemHost=document.createElement('div');itemHost.className='cr13-card cr13-views';itemHost.innerHTML='<h3>⚒ Criar e editar equipamentos</h3><p class="cr13-help">Campos diferentes para cada tipo. Criações novas entram na biblioteca compartilhada e em seu inventário.</p><div id="cr13ItemEditor"></div>';
+  document.querySelector('#view-bag').appendChild(itemHost);
+  const abilityHost=document.createElement('div');abilityHost.className='cr13-card cr13-views';abilityHost.innerHTML='<h3>✧ Criar magias, técnicas e habilidades</h3><p class="cr13-help">Use D&D por espaços, mana, recursos de classe ou execução livre; não precisa pedir aprovação ao mestre.</p><div id="cr13AbilityEditor"></div>';
+  document.querySelector('#view-magic').appendChild(abilityHost);
+  function itemById(id){return(state.data?.library?.items||[]).find(x=>x.id===id)}
+  function abilityById(id){return(state.data?.library?.abilities||[]).find(x=>x.id===id)}
+  function damageRow(v={}){const el=document.createElement('div');el.className='cr13-damage-row';el.innerHTML=`<label>Dados<input data-part="dice" placeholder="1d8" value="${esc13(v.dice||'')}"></label><label>Tipo<select data-part="type">${options(damageTypes,v.type||'Cortante')}</select></label>${checkbox('Somar atributo','addAbilityMod',!!v.addAbilityMod)}<button type="button" class="btn alt" data-cr13="remove-damage" aria-label="Remover componente de dano">×</button>`;return el}
+  function toggleItem(){const root=q(itemHost,'form'),type=root?.elements.type?.value;for(const sec of root?.querySelectorAll('[data-item-type]')||[])sec.hidden=!sec.dataset.itemType.split(' ').includes(type)}
+  function drawItem(item={}){
+    const type=item.type||'weapon';const slots=(item.damageComponents?.length?item.damageComponents:[{dice:item.damageDice||'1d8',type:item.damageType||'Cortante',addAbilityMod:true}]);
+    const html=`<form id="cr13ItemForm" class="cr13-form">
+      <input type="hidden" name="id" value="${esc13(item.id||'')}">
+      <div class="grid2">${label('Nome do item','name','text','Espada, poção ou armadura...',item.name||'')}
+      ${chooser('Categoria','type',Object.entries(itemTypes),type)}
+      ${chooser('Raridade','rarity',['Comum','Incomum','Raro','Super-raro','Épico','Lendário','Mítico','Artefato'],item.rarity||'Comum')}
+      ${label('Peso (kg)','weight','number','0',item.weight??0)}
+      ${label('Valor (moedas)','value','number','0',item.value??0)}</div>
+      <section data-item-type="weapon" class="cr13-group"><h4>⚔ Ataques e dano da arma</h4>
+       <div class="grid2">${label('Tipo de arma','weaponType','text','Espada longa, arco, bastão...',item.weaponType||'')}
+       ${chooser('Tipo de ataque','attackStyle',[['melee','Corpo a corpo'],['ranged','À distância'],['magic','Ataque mágico']],item.attackStyle||'melee')}
+       ${chooser('Atributo para acertar','attackAbility',stats,item.attackAbility||'Força')}
+       ${label('Bônus adicional para acertar','attackBonus','number','0',item.attackBonus??0)}
+       ${label('Alcance','range','text','1,5 m ou 24/96 m',item.range||'')}
+       ${label('Alvos máximos','targets','number','1',item.targets??1)}</div>
+       ${checkbox('O ataque aplica bônus de proficiência','weaponProficiency',item.weaponProficiency!==false)}
+       <h4>Componentes de dano</h4><p class="cr13-help">Uma arma pode ter mais de um dano. Ex.: 1d8 cortante + 1d6 fogo. Marque em qual componente somar Força/Destreza.</p>
+       <div id="cr13DamageRows"></div><button class="btn alt" type="button" data-cr13="add-damage">＋ Outro dano</button>
+       ${label('Propriedades da arma','properties','text','Acuidade, duas mãos, versátil...',item.properties||'')}
+      </section>
+      <section data-item-type="armor shield" class="cr13-group"><h4>🛡 Defesa</h4><div class="grid2">
+       ${chooser('Categoria de armadura','armorType',[['light','Leve'],['medium','Média'],['heavy','Pesada'],['shield','Escudo']],item.armorType|| (type==='shield'?'shield':'light'))}
+       ${label(type==='shield'?'Bônus de CA do escudo':'CA base da armadura','armorClass','number','11',item.armorClass??(type==='shield'?2:11))}
+       ${label('Limite de Destreza (-1 sem limite)','maxDexBonus','number','2',item.maxDexBonus??2)}
+       ${label('Força mínima','minStrength','number','0',item.minStrength??0)}
+       ${label('Bônus extra de CA','armorBonus','number','0',item.armorBonus??0)}</div>
+       ${checkbox('Desvantagem em Furtividade','stealthDisadvantage',!!item.stealthDisadvantage)}
+       ${checkbox('Exige proficiência para usar sem penalidade','requiresProficiency',!!item.requiresProficiency)}
+       <p class="cr13-help">CA de armaduras: leve = base + DES, média = base + DES limitada, pesada = base. Escudo acrescenta bônus à CA.</p>
+      </section>
+      <section data-item-type="consumable" class="cr13-group"><h4>🧪 Consumível e poção</h4><div class="grid2">
+       ${chooser('Efeito','effect',[['none','Sem efeito automático'],['heal','Recuperar PV'],['damage','Dano'],['resource','Restaurar recurso / mana']],item.effect||'none')}
+       ${label('Dados ou valor do efeito','dice','text','2d4+2',item.dice||'')}
+       ${label('Recurso afetado','resource','text','Mana atual',item.resource||'')}
+       ${label('Cargas','charges','number','1',item.charges??1)}</div>
+       ${checkbox('Consumido ao utilizar','consumedOnUse',item.consumedOnUse!==false)}
+      </section>
+      <section data-item-type="equipment tool" class="cr13-group"><h4>✦ Equipável ou ferramenta</h4><div class="grid2">
+       ${label('Tipo de ferramenta / equipamento','toolType','text','Ferramentas de ladrão, anel...',item.toolType||'')}
+       ${chooser('Atributo ou característica com bônus','bonusStat',['',...stats.slice(0,6),'Classe de Armadura','Iniciativa'],item.bonusStat||'')}
+       ${label('Bônus concedido','bonusValue','number','0',item.bonusValue??0)}
+       ${label('Usos / cargas','uses','number','0',item.uses??0)}</div>
+       ${checkbox('Requer proficiência com ferramenta','toolProficiency',!!item.toolProficiency)}
+      </section>
+      <section data-item-type="item"><p class="cr13-help">Objetos comuns podem guardar valor, peso, descrição, requisitos e propriedades especiais.</p></section>
+      ${label('Requisitos para utilizar','requirements','text','Proficiência, atributo mínimo, classe...',item.requirements||'')}
+      <label>Efeitos e propriedades especiais<textarea name="specialEffect" placeholder="Bônus, efeitos narrativos, habilidades especiais...">${esc13(item.specialEffect||'')}</textarea></label>
+      <label>Descrição<textarea name="description" placeholder="História, aparência e informações do item...">${esc13(item.description||'')}</textarea></label>
+      <div class="cr13-actions"><button class="btn good" type="submit">${item.id?'Salvar alterações':'Criar e adicionar ao inventário'}</button>
+      <button class="btn alt" type="button" data-cr13="new-item">Novo item</button></div>
+      <div id="cr13ItemResult" class="tiny" role="status"></div></form>`;
+    q(itemHost,'#cr13ItemEditor').innerHTML=html;
+    const form=q(itemHost,'form');form.elements.type.addEventListener('change',()=>{toggleItem()});
+    const rows=q(form,'#cr13DamageRows');for(const comp of slots)rows.appendChild(damageRow(comp));toggleItem();
+  }
+  function toggleAbility(){const f=q(abilityHost,'form');if(!f)return;const kind=f.elements.kind.value,mode=f.elements.rulesMode.value;
+    for(const sec of f.querySelectorAll('[data-ability-type]'))sec.hidden=!sec.dataset.abilityType.split(' ').includes(kind);
+    for(const sec of f.querySelectorAll('[data-ability-mode]'))sec.hidden=!sec.dataset.abilityMode.split(' ').includes(mode);
+    if(kind!=='spell'&&mode==='dnd'){f.elements.rulesMode.value='resource';toggleAbility()}}
+  function drawAbility(a={}){
+    const kind=a.kind||'spell',mode=a.rulesMode|| (kind==='spell'?'dnd':'resource');
+    q(abilityHost,'#cr13AbilityEditor').innerHTML=`<form id="cr13AbilityForm" class="cr13-form"><input type="hidden" name="id" value="${esc13(a.id||'')}">
+      <div class="grid2">${label('Nome da habilidade','name','text','Fúria, Bola de Fogo, Ki...',a.name||'')}
+      ${chooser('O que você está criando?','kind',Object.entries(abilityKinds),kind)}
+      ${chooser('Sistema de uso','rulesMode',[['dnd','D&D · espaços de magia'],['mana','Mana ou pontos mágicos'],['resource','Recurso de classe (Fúria, Ki etc.)'],['free','Livre / sem custo']],mode)}
+      ${chooser('Tipo de ação','actionType',[['action','Ação'],['bonus','Ação bônus'],['reaction','Reação'],['passive','Passiva'],['free','Livre']],a.actionType||'action')}</div>
+      <section class="cr13-group" data-ability-type="spell"><h4>✧ Detalhes da magia</h4><div class="grid2">
+       ${label('Círculo da magia (0 = truque)','spellLevel','number','0 a 9',a.spellLevel??0)}
+       ${chooser('Escola','school',schools,a.school||'Evocação')}
+       ${label('Componentes','components','text','V, S, M (materiais)',a.components||'')}
+       ${label('Tempo de conjuração','castingTime','text','1 ação',a.castingTime||'1 ação')}
+       ${chooser('Atributo de conjuração','attackAbility',stats,a.attackAbility||'Inteligência')}
+       ${label('CD fixa (0 = calcular)','saveDC','number','0',a.saveDC??0)}
+      </div>${checkbox('Exige concentração','concentration',!!a.concentration)}</section>
+      <section class="cr13-group" data-ability-type="technique class ability passive"><h4>⚔ Técnica ou habilidade</h4>
+       <p class="cr13-help">Não exige círculo de magia. Use Fúria, Ki/Foco, pontos de feitiçaria, usos por descanso ou nenhum recurso.</p>
+       ${label('Requisito (nível, classe, estado...)','requirements','text','Nível 3, sob Fúria...',a.requirements||'')}
+      </section>
+      <section class="cr13-group" data-ability-mode="mana resource"><h4>Recurso consumido</h4><div class="grid2">
+       ${label('Nome do recurso (igual à ficha)','resource','text','Fúria, Ki/Foco, Mana atual...',a.resource||'')}
+       ${label('Custo por uso','cost','text','1 ou fórmula',a.cost??0)}
+      </div></section>
+      <section class="cr13-group" data-ability-mode="dnd"><p class="cr13-help">Usa espaços de magia conforme os círculos configurados na ficha de D&D. Truques (círculo 0) não gastam espaço.</p></section>
+      <div class="grid2">${chooser('Efeito principal','effect',[['none','Apenas ativar/registrar'],['damage','Causar dano'],['heal','Curar'],['resource','Restaurar recurso']],a.effect||'none')}
+       ${label('Dados ou valor','dice','text','2d8+{Mod Inteligência}',a.dice||'')}
+       ${chooser('Tipo de dano','damageType',damageTypes,a.damageType||'Energia')}
+       ${chooser('Resistência exigida','saveAbility',stats,a.saveAbility||'Nenhum')}
+       ${label('Alcance','range','text','18 m',a.range||'')}
+       ${label('Área / alvos','area','text','Cone 9 m, raio 6 m...',a.area||'')}
+       ${label('Condição aplicada','condition','text','Amedrontado, queimando...',a.condition||'')}
+       ${label('Duração (rodadas)','duration','number','0',a.duration??0)}
+       ${label('Usos (0 = ilimitado)','uses','number','0',a.uses??0)}
+       ${chooser('Recuperação','recharge',[['short','Descanso curto'],['long','Descanso longo'],['turn','A cada turno'],['manual','Manual'],['none','Sem recarga']],a.recharge||'long')}
+      </div>
+      <label>Descrição completa<textarea name="description" placeholder="Efeitos, condições, dano extra, detalhes narrativos...">${esc13(a.description||'')}</textarea></label>
+      <div class="cr13-actions"><button class="btn good" type="submit">${a.id?'Salvar alterações':'Criar e aprender habilidade'}</button>
+      <button class="btn alt" type="button" data-cr13="new-ability">Nova habilidade</button></div>
+      <div class="tiny" id="cr13AbilityResult" role="status"></div></form>`;
+    const form=q(abilityHost,'form');form.elements.kind.addEventListener('change',toggleAbility);form.elements.rulesMode.addEventListener('change',toggleAbility);toggleAbility();
+  }
+  const payload=f=>Object.fromEntries(new FormData(f));
+  function itemPayload(f){const c=payload(f);c.weaponProficiency=!!f.elements.weaponProficiency?.checked;
+    c.stealthDisadvantage=!!f.elements.stealthDisadvantage?.checked;c.requiresProficiency=!!f.elements.requiresProficiency?.checked;
+    c.toolProficiency=!!f.elements.toolProficiency?.checked;c.consumedOnUse=!!f.elements.consumedOnUse?.checked;
+    c.damageComponents=[...q(f,'#cr13DamageRows').children].map(row=>({dice:q(row,'[data-part="dice"]').value.trim(),type:q(row,'[data-part="type"]').value,addAbilityMod:!!q(row,'[name="addAbilityMod"]').checked})).filter(x=>x.dice);
+    if(c.type==='weapon'&&c.damageComponents.length===0)throw Error('Cadastre pelo menos um componente de dano na arma.');
+    if(c.type==='weapon'){c.damageDice=c.damageComponents[0].dice;c.damageType=c.damageComponents[0].type}
+    return c}
+  function abilityPayload(f){const c=payload(f);c.concentration=!!f.elements.concentration?.checked;return c}
+  async function sendCreate(f,kind){const isItem=kind==='item',d=isItem?itemPayload(f):abilityPayload(f),isUpdate=!!d.id;
+    if(!state.data?.snapshot)throw Error('Selecione ou crie um personagem primeiro.');
+    await action(isItem?(isUpdate?'update_item':'create_item'):(isUpdate?'update_ability':'create_ability'),{content:d});
+    const result=q(f,isItem?'#cr13ItemResult':'#cr13AbilityResult');if(result)result.textContent='✓ '+(isUpdate?'Alteração enviada e sincronizando com a campanha.':'Criação enviada. Será adicionada à biblioteca e à sua ficha.');
+  }
+  document.addEventListener('submit',async e=>{
+    if(!['cr13ItemForm','cr13AbilityForm'].includes(e.target?.getAttribute('id')))return;e.preventDefault();e.stopImmediatePropagation();
+    const f=e.target,button=q(f,'[type="submit"]');button.disabled=true;
+    try{await sendCreate(f,f.getAttribute('id')==='cr13ItemForm'?'item':'ability')}
+    catch(err){flash(err.message,true)}finally{button.disabled=false}
+  },true);
+  document.addEventListener('click',async e=>{
+    const btn=e.target.closest('[data-cr13]');if(!btn)return;
+    const type=btn.dataset.cr13;try{
+      if(type==='add-damage'){e.preventDefault();q(itemHost,'#cr13DamageRows').appendChild(damageRow({dice:'1d6',type:'Fogo',addAbilityMod:false}));}
+      if(type==='remove-damage'){e.preventDefault();const r=btn.closest('.cr13-damage-row'),area=r?.parentNode;if(area&&area.children.length>1)r.remove();else flash('A arma precisa ter ao menos um dano.',true)}
+      if(type==='new-item'){drawItem();itemHost.scrollIntoView({behavior:'smooth'})}
+      if(type==='new-ability'){drawAbility();abilityHost.scrollIntoView({behavior:'smooth'})}
+      if(type==='edit-item'){const it=itemById(btn.dataset.id);if(it&&it.creatorPlayerId===state.data?.playerId){drawItem(it);setTab('bag');itemHost.scrollIntoView({behavior:'smooth'})}else flash('Somente o criador pode alterar o original.',true)}
+      if(type==='edit-ability'){const it=abilityById(btn.dataset.id);if(it&&it.creatorPlayerId===state.data?.playerId){drawAbility(it);setTab('magic');abilityHost.scrollIntoView({behavior:'smooth'})}else flash('Somente o criador pode alterar o original.',true)}
+      if(type==='weapon-roll'){
+        const item=(state.data?.snapshot?.inventory||[]).find(x=>x.id===btn.dataset.id);
+        if(!item||item.type!=='weapon'||!item.equipped)throw Error('Equipe a arma antes de rolar.');
+        const flds=state.data.snapshot.sections?.flatMap(sec=>sec.fields||[])||[];
+        const score=Number(flds.find(f=>f.label===item.attackAbility)?.value)||10;
+        const mod=Math.floor((score-10)/2),level=Number(flds.find(f=>f.label==='Nível')?.value)||1;
+        const proficiency=item.weaponProficiency?(2+Math.floor((Math.max(1,level)-1)/4)):0;
+        const bonus=mod+proficiency+(Number(item.attackBonus)||0);
+        const atk=await action('roll',{expression:'1d20'+(bonus>=0?'+':'')+bonus,public:true});
+        const parts=item.damageComponents?.length?item.damageComponents:[{dice:item.damageDice||'1d6',type:item.damageType||'Dano',addAbilityMod:true}];
+        const damage=[];
+        for(const part of parts){const expr=part.dice+(part.addAbilityMod?(mod>=0?'+':'')+mod:'');const roll=await action('roll',{expression:expr,public:true});damage.push(part.type+': '+(roll?.receipt?.total??'rolado'))}
+        flash('Ataque '+(atk?.receipt?.total??'rolado')+' · '+damage.join(' | '));
+      }
+    }catch(err){flash(err.message,true)}
+  });
+  // Adiciona detalhes às fichas renderizadas usando os dados sincronizados, sem modificar a persistência.
+  const oldInventory=renderInventory;
+  renderInventory=function(){oldInventory();const list=q(document,'#items');if(!list)return;
+    const cards=list.querySelectorAll('.item');(state.data?.snapshot?.inventory||[]).forEach((it,i)=>{
+      const card=cards[i];if(!card)return;
+      let detail=[];
+      if(it.type==='weapon')detail.push('Ataque: '+(it.attackAbility||'Força')+(it.weaponProficiency?' + prof.':''), 'Dano: '+(it.damageComponents||[]).map(c=>c.dice+' '+c.type).join(' + '));
+      if(['armor','shield'].includes(it.type))detail.push('CA: '+(it.armorClass||0),it.armorType||'');
+      if(it.requirements)detail.push('Requisito: '+it.requirements);
+      if(it.effect&&it.effect!=='none')detail.push('Efeito: '+it.effect+' '+(it.dice||''));
+      if(detail.length){const d=document.createElement('div');d.className='cr13-detail grow';d.textContent=detail.join(' · ');card.appendChild(d)}
+      if(it.type==='weapon'){card.querySelector('[data-cr-use-item],[data-use]')?.remove()}
+      if(it.type==='weapon'&&it.equipped){const btn=document.createElement('button');btn.className='btn alt';btn.textContent='🎲 Rolar ataque e dano';btn.dataset.cr13='weapon-roll';btn.dataset.id=it.id;card.querySelector('.flex-right')?.appendChild(btn)}
+    });
+  };
+  const oldAbilities=renderAbilities;
+  renderAbilities=function(){oldAbilities();const arr=state.data?.snapshot?.abilities||[];
+    const cards=[...q(document,'#abilities')?.querySelectorAll('.card')||[]];
+    arr.forEach((it,i)=>{const card=cards[i];if(!card)return;
+      const extra=document.createElement('div');extra.className='cr13-tags';const attrs=[];
+      if(it.rulesMode==='dnd')attrs.push('D&D · '+(it.spellLevel||0)+'º círculo');
+      else if(it.rulesMode==='resource')attrs.push('Recurso de classe: '+(it.resource||'Nenhum'));
+      else if(it.rulesMode==='mana')attrs.push('Mana: '+(it.cost||0));
+      else attrs.push('Livre / sem custo');
+      const current=state.data?.snapshot||{},fields=(current.sections||[]).flatMap(sec=>sec.fields||[]);
+      const statValue=Number(fields.find(f=>f.label===(it.attackAbility||'Inteligência'))?.value)||10;
+      const level=Number(fields.find(f=>f.label==='Nível')?.value)||1;
+      const calculatedDC=8+(2+Math.floor((Math.max(1,level)-1)/4))+Math.floor((statValue-10)/2);
+      if(it.kind==='spell')attrs.push('CD de magia '+(Number(it.saveDC)>0?it.saveDC:calculatedDC+(Number(it.saveDC)>0?'':' (auto)')));
+      if(it.actionType)attrs.push(it.actionType);
+      if(it.damageType)attrs.push('Dano: '+it.damageType);
+      extra.innerHTML=attrs.map(t=>'<span>'+esc13(t)+'</span>').join('');card.appendChild(extra);
+      if(it.kind==='passive'){const b=card.querySelector('[data-cr-use-ability],[data-ability]');if(b){b.disabled=true;b.textContent='Passiva (sempre ativa)'}}
+    });
+  };
+  const previousSetTab=setTab;
+  setTab=function(t){previousSetTab(t);if(t==='library')decorateLibrary();};
+  function decorateLibrary(){
+    const lib=state.data?.library||{},pid=state.data?.playerId;
+    for(const [section,records,actionName] of [['crSharedItems',lib.items||[],'edit-item'],['crSharedAbilities',lib.abilities||[],'edit-ability']]){
+      const host=document.getElementById(section);if(!host)return;
+      const rows=host.querySelectorAll('.item');records.forEach((x,i)=>{
+        if(!rows[i])return;
+        const meta=document.createElement('div');meta.className='cr13-detail';
+        if(section==='crSharedItems'){meta.textContent=[x.attackAbility?'Ataque: '+x.attackAbility:null,x.damageComponents?.length?'Danos: '+x.damageComponents.map(c=>c.dice+' '+c.type).join(' + '):null,x.armorClass?'CA '+x.armorClass:null].filter(Boolean).join(' · ')}
+        else meta.textContent=[x.rulesMode==='dnd'?('D&D · círculo '+(x.spellLevel||0)):x.rulesMode,x.resource?('Recurso: '+x.resource):null,x.saveDC?('CD '+x.saveDC):null].filter(Boolean).join(' · ');
+        rows[i].querySelector('.grow')?.append(meta);
+        if(x.creatorPlayerId&&x.creatorPlayerId===pid&&!rows[i].querySelector('[data-cr13]')){
+          const edit=document.createElement('button');edit.className='btn alt';edit.textContent='✎ Editar original';edit.dataset.cr13=actionName;edit.dataset.id=x.id;rows[i].append(edit)}
+      });
+    }
+  }
+  const prevUpdate=update;
+  update=async function(){const rev=state.revision;await prevUpdate();if(rev!==state.revision&&state.tab==='library')decorateLibrary()};
+  clearInterval(tick);tick=setInterval(update,1400);
+  const sheetForm=document.querySelector('#crCharacterForm');
+  const slotSection=document.createElement('details');slotSection.className='cr12-group';
+  slotSection.innerHTML=`<summary>✧ Espaços de magia D&D</summary><p class="cr13-help">Configure quantos espaços possui de cada círculo. Truques não usam espaços. Os usos disponíveis serão recuperados conforme o descanso longo.</p>
+    <div class="grid2" id="cr13SpellSlots"></div>`;
+  sheetForm.querySelector('[name="notes"]')?.closest('label')?.insertAdjacentElement('beforebegin',slotSection);
+  const slotGrid=slotSection.querySelector('#cr13SpellSlots');
+  slotGrid.innerHTML=Array.from({length:9},(_,i)=>`<div class="cr13-damage-row" data-slot-level="${i+1}"><strong>${i+1}º círculo</strong><label>Máximo<input name="slotmax:${i+1}" type="number" min="0" max="99" value="0"></label><label>Disponível<input name="slotcur:${i+1}" type="number" min="0" max="99" value="0"></label></div>`).join('');
+  window.cr13ReadSpellSlots=()=>Object.fromEntries([...slotGrid.querySelectorAll('[data-slot-level]')].map(row=>{const level=row.dataset.slotLevel,max=Number(row.querySelector('[name^="slotmax:"]').value)||0,cur=Number(row.querySelector('[name^="slotcur:"]').value)||0;return[level,{max:Math.max(0,max),current:Math.max(0,Math.min(max,cur))}]}).filter(([,v])=>v.max));
+  window.cr13FillSpellSlots=slots=>{for(const row of slotGrid.querySelectorAll('[data-slot-level]')){const v=slots?.[row.dataset.slotLevel]||{};row.querySelector('[name^="slotmax:"]').value=v.max||0;row.querySelector('[name^="slotcur:"]').value=v.current??v.max??0}};
+  drawItem();drawAbility();
+})();
+
+</script>
+<script>
+/* Cronaris V1.4 — visão dinâmica e bloqueio de cena no jogador. */
+'use strict';
+(function(){
+ const previousFog=mapFog;
+ mapFog=function(){const scene=state.data?.scene,vis=scene?.visibility;if(!vis){previousFog();const c=document.getElementById('mapFog');if(!c||!scene?.fog?.enabled||!scene?.fogStyle)return;const shades={black:[6,8,12],mist:[45,53,55],twilight:[12,22,38],sepia:[60,48,34]};const rgb=shades[scene.fogStyle]||shades.mist,ctx=c.getContext('2d');ctx.save();ctx.globalCompositeOperation='source-in';ctx.fillStyle=`rgba(${rgb.join(',')},${Math.max(0,Math.min(100,Number(scene.fogOpacity)||0))/100})`;ctx.fillRect(0,0,c.width,c.height);ctx.restore();return;}const canvas=document.getElementById('mapFog'),art=document.getElementById('mapArt');if(!art||!canvas)return;const w=Math.max(1,Math.round(art.clientWidth)),h=Math.max(1,Math.round(art.clientHeight));if(!w||!h)return;canvas.width=w;canvas.height=h;canvas.style.pointerEvents='none';const ctx=canvas.getContext('2d');ctx.clearRect(0,0,w,h);const cols=vis.cols,rows=vis.rows;if(!cols||!rows)return;
+ const styles={black:[6,8,12],mist:[45,53,55],twilight:[12,22,38],sepia:[60,48,34]},rgb=styles[vis.style]||styles.mist;
+ for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+  const i=row*cols+col;if(vis.current[i]==='1')continue;const memory=vis.explored[i]==='1';const opacity=Math.max(0,Math.min(100,Number(memory?vis.memoryOpacity:vis.opacity)||0))/100;
+  if(!opacity)continue;const x=Math.floor(col*w/cols),y=Math.floor(row*h/rows),x2=Math.ceil((col+1)*w/cols),y2=Math.ceil((row+1)*h/rows);
+  let shade=0;if(vis.style==='mist')shade=((col*7+row*13)%9)-4;else if(vis.style==='sepia')shade=((col*3+row*5)%7)-3;
+  ctx.fillStyle=`rgba(${rgb.map(q=>Math.max(0,q+shade)).join(',')},${opacity.toFixed(3)})`;ctx.fillRect(x,y,x2-x+1,y2-y+1)
+ }
+ if(vis.style==='mist'){
+  // Textura atmosférica leve e determinística, sem carregar arquivos externos.
+  ctx.lineWidth=1;for(let row=2;row<rows;row+=3){let yy=row*h/rows;ctx.strokeStyle='rgba(220,226,210,.045)';ctx.beginPath();ctx.moveTo(0,yy);ctx.bezierCurveTo(w*.3,yy-7,w*.7,yy+8,w,yy-3);ctx.stroke()}
+ }
+ };
+ const style=document.createElement('style');style.textContent=`#cr14PlayerLock{display:none;background:#68453b;color:#ffe2cb;border:1px solid #b38666;padding:10px 14px;border-radius:10px;margin:9px 0;font-weight:650}#cr14PlayerLock.visible{display:block}#mapFog{pointer-events:none!important}`;document.head.append(style);
+ const banner=document.createElement('div');banner.id='cr14PlayerLock';banner.textContent='⏸ Cena congelada pelo mestre. Você pode consultar e editar a ficha; movimentação e interações com o mapa estão pausadas.';const map=document.getElementById('view-map');map?.insertBefore(banner,map.firstChild);
+ const oldUpdate=update;
+ update=async function(){await oldUpdate();const locked=!!state.data?.scene?.actionLock;banner.classList.toggle('visible',locked);const m=document.getElementById('mapBox');if(m)m.classList.toggle('cr14Locked',locked);if(state.tab==='map'&&state.data?.scene?.visibility)mapFog();};
+ clearInterval(tick);tick=setInterval(update,1400);
+ // Bloqueio local é visual; o servidor também verifica para que ninguém contorne a regra.
+ document.getElementById('mapBox')?.addEventListener('pointerdown',e=>{if(state.data?.scene?.actionLock&&e.target.closest('[data-cr-own],[data-crtok]')){e.preventDefault();e.stopImmediatePropagation();flash('O mestre congelou a movimentação nesta cena.',true)}},true);
+ document.title='Cronaris · Jogador V1.4';
+})();
+</script><style>
+/* Cronaris V1.5: temas de ficha escolhidos pelo jogador. */
+body[data-cr15-theme="arcane"]{--bg:#101322;--bg2:#1a2034;--card:#202840;--edge:#575d9a;--gold:#b6a6fc;--muted:#b1afcd;--text:#f0eaff}
+body[data-cr15-theme="stealth"]{--bg:#10171b;--bg2:#192329;--card:#1c292d;--edge:#4f747b;--gold:#8dc6cc;--muted:#a0b7bb;--text:#e6f4f4}
+body[data-cr15-theme="warrior"]{--bg:#1c1516;--bg2:#291d1d;--card:#302323;--edge:#986754;--gold:#f4b27e;--muted:#c9aea1;--text:#fff0e5}
+body[data-cr15-theme="divine"]{--bg:#1b1a18;--bg2:#2b2821;--card:#332e23;--edge:#999270;--gold:#f1e5a9;--muted:#c4c0ae;--text:#fff8df}
+body[data-cr15-theme="nature"]{--bg:#101b13;--bg2:#192b1d;--card:#203525;--edge:#63886a;--gold:#add79a;--muted:#b0c4a9;--text:#e8f8df}
+body[data-cr15-theme]:not([data-cr15-theme="classic"]){background:radial-gradient(circle at 87% 0,var(--card),transparent 46%),var(--bg)}
+body[data-cr15-theme]:not([data-cr15-theme="classic"]) .card{background:linear-gradient(165deg,var(--card),var(--bg2));border-color:var(--edge)}
+body[data-cr15-theme]:not([data-cr15-theme="classic"]) .nav,body[data-cr15-theme]:not([data-cr15-theme="classic"]) .portrait{background:var(--bg2);border-color:var(--edge)}
+body[data-cr15-theme]:not([data-cr15-theme="classic"]) .title,body[data-cr15-theme]:not([data-cr15-theme="classic"]) .card h3,body[data-cr15-theme]:not([data-cr15-theme="classic"]) .stat strong{color:var(--gold)}
+body[data-cr15-theme]:not([data-cr15-theme="classic"]) .nav button.active{background:var(--edge);color:var(--text)}
+.cr15-thread{max-height:310px;overflow:auto;border:1px solid var(--edge);background:var(--bg2);padding:11px;border-radius:11px;margin:10px 0}
+.cr15-thread .crBubble{max-width:min(520px,96%)}
+.cr15-chat-img{display:block;max-width:min(260px,95%);max-height:220px;margin:7px 0 4px;border-radius:9px;border:1px solid #777;object-fit:contain;cursor:zoom-in}
+.cr15-chat-img:focus{outline:2px solid var(--gold)}
+.cr15-chat-input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:9px}
+.cr15-message-box{display:grid;gap:10px}.cr15-message-box .btn{justify-self:end}
+.cr15-photo-label{font-size:12px;color:var(--muted);display:block}
+.cr15-opts{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.cr15-newtag{font-size:10px;padding:2px 6px;border:1px solid var(--gold);border-radius:8px;color:var(--gold)}
+</style>
+<script>
+/* Cronaris Jogador V1.5 · chat geral, imagens com autorização e estilos de classe */
+'use strict';
+(function(){
+ const chatAccept='image/png,image/jpeg,image/webp,image/gif';
+ const notes=document.getElementById('view-notes');
+ const general=document.createElement('div');general.className='card';
+ general.innerHTML='<h3>🌐 Conversa geral — grupo e mestre <span id="cr15Unread" class="cr15-newtag" hidden>Nova mensagem</span></h3><p class="tiny">Todos os jogadores conectados à campanha podem ler este canal. Os segredos devem ser enviados no privado.</p><div id="cr15GeneralThread" class="cr15-thread" role="log" aria-label="Conversa geral"></div><div class="cr15-message-box"><textarea id="cr15GeneralText" maxlength="1800" placeholder="Escreva para o grupo inteiro..."></textarea><label class="cr15-photo-label">🖼️ Adicionar imagem (até 3 MB)<input type="file" id="cr15GeneralPhoto" accept="'+chatAccept+'"></label><button id="cr15GeneralSend" class="btn">Enviar ao grupo</button></div>';
+ notes.insertBefore(general,notes.firstChild);
+ const privateCard=document.getElementById('crChat')?.closest('.card');
+ privateCard?.querySelector('h3')?.insertAdjacentHTML('afterend','<p class="tiny">Este canal só aparece para você e o mestre. Mensagens com imagens são privadas.</p>');
+ const privFile=document.createElement('label');privFile.className='cr15-photo-label';privFile.innerHTML='🖼️ Adicionar imagem privada (até 3 MB) <input id="cr15PrivatePhoto" type="file" accept="'+chatAccept+'">';
+ const originalSend=document.getElementById('chatSend');originalSend?.parentElement?.parentElement?.insertBefore(privFile,originalSend.parentElement);
+ const profileForm=document.getElementById('crCharacterForm');
+ const field=profileForm?.querySelector('[name="Classe"]')?.closest('label');
+ if(field){field.insertAdjacentHTML('afterend','<label>🎨 Tema visual desta ficha<select name="pf_theme" class="big" id="cr15ThemeChoice"><option value="auto">Automático pela classe</option><option value="classic">Clássico · Pergaminho</option><option value="arcane">Arcano · Magia</option><option value="stealth">Furtivo · Sombras</option><option value="warrior">Guerreiro · Aço</option><option value="divine">Sagrado · Luz</option><option value="nature">Natureza · Floresta</option></select></label>')}
+ const classThemes={mago:'arcane',feiticeiro:'arcane',bruxo:'arcane',artífice:'arcane',artifice:'arcane',ladino:'stealth',rogue:'stealth',assassino:'stealth',guerreiro:'warrior',bárbaro:'warrior',barbaro:'warrior',samurai:'warrior',paladino:'divine',clérigo:'divine',clerigo:'divine',monge:'divine',druida:'nature',patrulheiro:'nature',ranger:'nature',bardo:'arcane'};
+ function chooseTheme(s){if(!s)return 'classic';const profile=s?.profile||{};let theme=profile.theme||'auto';if(theme==='auto'){
+   const cls=fieldVal(s,'Classe').toLocaleLowerCase('pt-BR');theme=Object.entries(classThemes).find(([k])=>cls.includes(k))?.[1]||'classic';
+ }return theme;}
+ function applyTheme(){document.body.dataset.cr15Theme=chooseTheme(state.data?.snapshot)}
+ const oldSheet=renderSheet;
+ renderSheet=function(){oldSheet();applyTheme()};
+ document.getElementById('cr15ThemeChoice')?.addEventListener('change',e=>{const choice=e.target.value;document.body.dataset.cr15Theme=choice==='auto'?chooseTheme(state.data?.snapshot):choice});
+ async function filePayload(input){const f=input.files?.[0];if(!f)return null;
+   if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type))throw Error('Use PNG, JPG, WebP ou GIF.');
+   if(f.size>3*1024*1024||!f.size)throw Error('A imagem deve ter até 3 MB.');
+   return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(Error('Não consegui ler a imagem.'));reader.onload=()=>resolve({mime:f.type,data:String(reader.result).split(',')[1]});reader.readAsDataURL(f)});
+ }
+ async function submit(scope){const txt=$(scope==='general'?'cr15GeneralText':'chatText');const inp=$(scope==='general'?'cr15GeneralPhoto':'cr15PrivatePhoto');
+   const message=txt.value.trim(), image=await filePayload(inp);if(!message&&!image)throw Error('Escreva uma mensagem ou selecione uma imagem.');
+   const btn=$(scope==='general'?'cr15GeneralSend':'chatSend');btn.disabled=true;
+   try{await request('/api/player/chat','POST',{scope,message,image});txt.value='';inp.value='';state.revision=-1;await update();flash(scope==='general'?'Mensagem enviada ao grupo.':'Mensagem enviada ao mestre.')}finally{btn.disabled=false}
+ }
+ document.getElementById('cr15GeneralSend').onclick=()=>submit('general').catch(e=>flash(e.message,true));
+ if(originalSend)originalSend.onclick=()=>submit('private').catch(e=>flash(e.message,true));
+ const cache=new Map();
+ async function showImages(root){for(const img of root.querySelectorAll('img[data-cr15-mid]')){
+   const id=img.dataset.cr15Mid;if(cache.has(id)){img.src=cache.get(id);continue}
+   const res=await fetch('/api/player/chat-media/'+encodeURIComponent(id),{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+   if(!res.ok){img.alt='Imagem indisponível';continue}
+   const u=URL.createObjectURL(await res.blob());cache.set(id,u);if(img.isConnected)img.src=u;
+ }}
+ function bubble(c,scope){const mine=c.sender==='player'&&(scope==='private'||c.playerId===state.data?.playerId);
+   const by=c.sender==='master'?'Mestre':(scope==='private'?'Você':(c.playerName||'Jogador'));
+   return `<div class="crBubble ${mine?'mine':''}"><b>${esc(by)}</b>${c.message?`<div>${esc(c.message)}</div>`:''}${c.imageId?`<img data-cr15-mid="${esc(c.imageId)}" class="cr15-chat-img" alt="Imagem enviada no chat" tabindex="0">`:''}<small>${new Date(c.at*1000).toLocaleTimeString('pt-BR')}</small></div>`;
+ }
+ let generalSignature='',privateSignature='',firstRender=true,lastGeneral='';
+ const oldNotes=renderNotes;
+ renderNotes=function(){oldNotes();const d=state.data||{},priv=d.chat||[],pub=d.generalChat||[];
+   const generalHost=$('cr15GeneralThread'),privateHost=$('crChat');
+   const signature=pub.map(x=>x.id).join('|');
+   if(signature!==generalSignature){const last=pub.at(-1)?.id||'';
+     if(!firstRender&&last&&last!==lastGeneral&&state.tab!=='notes')$('cr15Unread').hidden=false;
+     lastGeneral=last;generalSignature=signature;
+     generalHost.innerHTML=pub.slice(-90).map(c=>bubble(c,'general')).join('')||'<p class="muted">Ainda não há mensagens no chat geral.</p>';
+     generalHost.scrollTop=generalHost.scrollHeight;showImages(generalHost).catch(console.warn);
+   }
+   const sig=priv.map(x=>x.id).join('|');if(sig!==privateSignature){privateSignature=sig;
+     privateHost.innerHTML=priv.slice(-90).map(c=>bubble(c,'private')).join('')||'<p class="muted">Conversa privada com o mestre.</p>';
+     privateHost.scrollTop=privateHost.scrollHeight;showImages(privateHost).catch(console.warn);
+   }
+   firstRender=false;
+ };
+ const navNotes=document.querySelector('[data-tab="notes"]');
+ navNotes?.addEventListener('click',()=>{$('cr15Unread').hidden=true});
+ notes.addEventListener('click',e=>{const img=e.target.closest('.cr15-chat-img');if(img?.src)window.open(img.src,'_blank','noopener')});
+ window.addEventListener('beforeunload',()=>{for(const u of cache.values())URL.revokeObjectURL(u)});
+ document.querySelector('footer')?.replaceChildren(document.createTextNode('Cronaris Jogador · Fichas livres · Chat geral e privado · V1.5'));
+})();
+</script>
+<style>
+/* Cronaris V1.6 */
+#cr16MapActions{border:1px solid #69634b;background:#20291e;border-radius:12px;padding:14px;margin:10px 0}
+#cr16MapActions select,#cr16Party select{background:#101a14;color:#f2e5d0;border:1px solid #786b4d;border-radius:8px;padding:9px;min-width:130px;max-width:100%}
+#cr16SpawnInfo{margin:8px 0;color:#dbc89c}
+#cr16Party .cr15-thread{min-height:100px;max-height:340px}
+#cr16Party .cr15-message-box{margin-top:12px}
+#cr16Party button{margin-top:8px}
+#cr16MapActions .row{gap:10px}
+#mapArt.cr16-pick{cursor:crosshair;outline:2px dashed #e3bd78;outline-offset:2px}
+@media(max-width:620px){#cr16MapActions select,#cr16Party select{width:100%}#cr16MapActions .row>*{flex:1 1 150px}}
+</style>
+<script>
+/* Cronaris Jogador V1.6 — token próprio, ataques com alvo e mensagens entre jogadores */
+'use strict';
+(function(){
+  document.title='Cronaris Jogador · V1.7';
+  const mapView=document.getElementById('view-map');
+  const controls=document.createElement('div');controls.id='cr16MapActions';
+  controls.innerHTML=`<div class="row"><strong class="grow">⚔ Ações do personagem no mapa</strong><button class="btn good" id="cr16Spawn">🎯 Colocar meu token</button></div>
+    <p id="cr16SpawnInfo" class="tiny">Se o seu personagem ainda não estiver na cena, clique em "Colocar meu token" e escolha uma posição no mapa.</p>
+    <div class="row"><label>Formato <select id="cr16Shape"><option value="circle">Redondo</option><option value="square">Quadrado</option></select></label>
+      <label>Tamanho do token <select id="cr16Size"><option value="32">Pequeno · 32 px</option><option value="42" selected>Normal · 42 px</option><option value="64">Grande · 64 px</option><option value="96">Enorme · 96 px</option></select></label></div>
+    <div class="row"><label class="grow">Arma equipada <select id="cr16Weapon"><option value="">Nenhuma arma equipada</option></select></label>
+    <label class="grow">Alvo visível <select id="cr16Target"><option value="">Escolha um alvo</option></select></label>
+    <button class="btn" id="cr16Attack">🎲 Atacar e aplicar dano</button></div>
+    <p class="tiny">A Mesa calcula a rolagem contra a CA do alvo e aplica o dano configurado automaticamente. O mestre vê o resultado. Ações ficam indisponíveis se a cena estiver congelada.</p>`;
+  const mapBox=document.getElementById('mapBox');mapBox.before(controls);
+  let placing=false;
+  function myToken(){const d=state.data;return d?.scene?.tokens?.find(t=>t.characterId===d.snapshot?.characterId)}
+  function selectedWeapon(){return state.data?.snapshot?.inventory?.find(x=>x.id===document.getElementById('cr16Weapon').value)}
+  function fillSelect(select,items,placeholder,preferred){const old=select.value;select.innerHTML='<option value="">'+esc(placeholder)+'</option>'+items.map(v=>'<option value="'+esc(v.id)+'">'+esc(v.label)+'</option>').join('');const ids=items.map(x=>x.id);select.value=ids.includes(old)?old:ids.includes(preferred)?preferred:'';}
+  function refreshMapActions(){const d=state.data||{},s=d.scene,snap=d.snapshot,own=myToken(),locked=!!s?.actionLock;
+    const spawn=document.getElementById('cr16Spawn'),info=document.getElementById('cr16SpawnInfo');
+    spawn.disabled=!s||!snap||!!own||locked||!!s?.spawnBlocked;
+    spawn.textContent=placing?'✕ Cancelar colocação':'🎯 Colocar meu token';
+    info.textContent=!s?'Aguardando o mestre apresentar um mapa.':locked?'⏸ A cena está congelada pelo mestre.':s?.spawnBlocked?'O Mestre retirou seu token. Aguarde o Mestre colocá-lo novamente nesta cena.':own?'Seu token já está nesta cena. Você pode arrastá-lo diretamente no mapa.':placing?'Toque ou clique no mapa para posicionar seu personagem.':'Seu personagem ainda não está neste mapa. Escolha onde posicioná-lo.';
+    const weapon=(snap?.inventory||[]).filter(x=>x.type==='weapon'&&x.equipped).map(x=>({id:x.id,label:x.name||'Arma'}));
+    const targets=(s?.tokens||[]).filter(x=>x.id!==own?.id&&x.characterId!==snap?.characterId).map(x=>({id:x.id,label:x.name||'Alvo'}));
+    fillSelect(document.getElementById('cr16Weapon'),weapon,'Escolha uma arma equipada');
+    fillSelect(document.getElementById('cr16Target'),targets,'Escolha um alvo visível');
+    document.getElementById('cr16Attack').disabled=!own||locked||!weapon.length||!targets.length;
+    if(own||locked){placing=false;document.getElementById('mapArt')?.classList.remove('cr16-pick')}
+  }
+  const oldDraw=drawMap;drawMap=async function(...args){await oldDraw(...args);refreshMapActions()};
+  const oldUpdate=update;update=async function(...args){await oldUpdate(...args);refreshMapActions();refreshParty()};
+  document.getElementById('cr16Spawn').onclick=()=>{if(!state.data?.snapshot||!state.data?.scene)return flash('Crie um personagem e aguarde um mapa.',true);
+    if(myToken()||state.data.scene.actionLock||state.data.scene.spawnBlocked)return flash('Token indisponível: aguarde o Mestre liberar ou reposicionar seu personagem.',true);
+    placing=!placing;document.getElementById('mapArt').classList.toggle('cr16-pick',placing);refreshMapActions();};
+  const pickTokenPosition=async e=>{if(!placing)return;
+    e.stopImmediatePropagation();e.preventDefault();
+    const art=document.getElementById('mapArt'),r=art.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+    const x=Math.max(0,Math.min(100,100*(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(100,100*(e.clientY-r.top)/r.height));
+    placing=false;art.classList.remove('cr16-pick');
+    try{await action('spawn',{x,y,shape:document.getElementById('cr16Shape').value,size:Number(document.getElementById('cr16Size').value)||42});flash('Token colocado! Sincronizando com o mestre.');}catch(err){flash(err.message,true)}
+    refreshMapActions();
+  };
+  const area=document.getElementById('mapBox');
+  area.addEventListener('pointerdown',pickTokenPosition,true);
+  area.addEventListener('click',pickTokenPosition,true);
+  document.getElementById('cr16Attack').onclick=async()=>{const b=document.getElementById('cr16Attack'),stackId=document.getElementById('cr16Weapon').value,target=document.getElementById('cr16Target').value;
+    if(!stackId||!target)return flash('Selecione uma arma equipada e um alvo.',true);
+    b.disabled=true;try{await action('attack',{stackId,target});flash('Ataque enviado para execução automática na Mesa.');}catch(err){flash(err.message,true)}finally{refreshMapActions()}
+  };
+
+  const view=document.getElementById('view-notes'),party=document.createElement('div');party.className='card';party.id='cr16Party';
+  party.innerHTML=`<h3>🤝 Conversa privada entre jogadores</h3><p class="tiny">Somente você e o jogador escolhido recebem esta conversa e suas imagens. O mestre não é incluído como destinatário.</p>
+     <label>Conversar com <select id="cr16Peer"><option value="">Selecione um jogador</option></select></label>
+     <div class="cr15-thread" role="log" aria-label="Mensagens privadas entre jogadores" id="cr16Thread"></div>
+     <div class="cr15-message-box"><textarea id="cr16Text" maxlength="1800" placeholder="Converse em particular com outro jogador..."></textarea>
+     <label class="cr15-photo-label">🖼️ Imagem privada (até 3 MB) <input type="file" id="cr16Photo" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+     <button class="btn" id="cr16Send">Enviar para jogador</button></div>`;
+  view.insertBefore(party,view.firstChild);
+  const peer=document.getElementById('cr16Peer');
+  let lastPeers='',lastThread='';const partyImageUrls=new Set();
+  window.addEventListener('beforeunload',()=>{for(const u of partyImageUrls)URL.revokeObjectURL(u)});
+  function refreshParty(){const d=state.data||{},peers=d.peers||[],stamp=peers.map(p=>p.id+':'+p.name).join('|');
+    if(stamp!==lastPeers){lastPeers=stamp;const old=peer.value;peer.innerHTML='<option value="">Selecione um jogador</option>'+peers.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');peer.value=peers.some(p=>p.id===old)?old:'';}
+    const selected=peer.value,msg=(d.partyChat||[]).filter(c=>selected&&(c.playerId===selected||c.recipientId===selected));
+    const signature=selected+'|'+msg.map(c=>c.id).join('|');if(lastThread===signature)return;lastThread=signature;
+    const host=document.getElementById('cr16Thread');host.innerHTML=msg.map(c=>'<div class="crBubble '+(c.playerId===d.playerId?'mine':'')+'"><b>'+(c.playerId===d.playerId?'Você':esc(c.playerName))+'</b><div>'+esc(c.message||'')+'</div>'+(c.imageId?'<img class="cr15-chat-img" data-cr16-img="'+esc(c.imageId)+'" alt="Imagem privada" tabindex="0">':'')+'<small>'+new Date(c.at*1000).toLocaleTimeString('pt-BR')+'</small></div>').join('')||'<p class="muted">Escolha um jogador ou envie a primeira mensagem.</p>';
+    host.scrollTop=host.scrollHeight;
+    for(const im of host.querySelectorAll('[data-cr16-img]'))fetch('/api/player/chat-media/'+encodeURIComponent(im.dataset.cr16Img),{headers:{Authorization:'Bearer '+token},cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Imagem indisponível');return r.blob()}).then(b=>{const url=URL.createObjectURL(b);partyImageUrls.add(url);im.src=url}).catch(()=>{});
+  }
+  peer.onchange=()=>{lastThread='';refreshParty()};
+  party.addEventListener('click',e=>{const img=e.target.closest('[data-cr16-img]');if(img?.src)window.open(img.src,'_blank','noopener')});
+  document.getElementById('cr16Send').onclick=async()=>{const id=peer.value,txt=document.getElementById('cr16Text'),file=document.getElementById('cr16Photo').files?.[0];if(!id)return flash('Escolha um destinatário.',true);
+    if(!txt.value.trim()&&!file)return flash('Escreva uma mensagem ou escolha uma imagem.',true);
+    let image=null;
+    if(file){if(file.size>3*1024*1024)return flash('A imagem ultrapassa 3 MB.',true);
+      if(!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type))return flash('Formato de imagem não aceito.',true);
+      const raw=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(String(fr.result).split(',')[1]);fr.onerror=()=>reject(Error('Erro ao ler imagem'));fr.readAsDataURL(file)});
+      image={mime:file.type,data:raw};
+    }
+    const btn=document.getElementById('cr16Send');btn.disabled=true;
+    try{await request('/api/player/chat','POST',{scope:'party',recipientId:id,message:txt.value.trim(),image});txt.value='';document.getElementById('cr16Photo').value='';state.revision=-1;lastThread='';await update();flash('Mensagem privada enviada ao jogador.');}
+    catch(err){flash(err.message,true)}finally{btn.disabled=false}
+  };
+  // O timer da V1 captura a função update original; renderNotes é chamado por ela.
+  // Assim, o painel privado atualiza mesmo quando o primeiro fetch termina antes deste módulo.
+  const originalRenderNotes16=renderNotes;
+  renderNotes=function(...args){originalRenderNotes16(...args);refreshParty()};
+  // A primeira sincronização pode terminar antes deste módulo ser carregado.
+  if(state.data){refreshMapActions();refreshParty()}
+})();
+</script>
+
+<script>
+/* Cronaris V1.7 — utilitários de alcance e linha de tiro, sem bibliotecas externas */
+'use strict';
+const CR17 = (() => {
+  function range(weapon) {
+    const style = String(weapon?.attackStyle || '');
+    const txt = String(weapon?.range || '').trim().toLowerCase().replace(/,/g, '.');
+    if (!txt) return style === 'melee'
+      ? {normal:1.5,long:1.5,label:'corpo a corpo · 1,5 m',configured:false}
+      : {normal:null,long:null,label:'alcance não configurado',configured:false};
+    // Exemplos: "1,5 m", "24/96 m", "80/320 pés", "30 ft".
+    const found = txt.match(/(\d+(?:\.\d+)?)\s*(?:[/\-–]\s*(\d+(?:\.\d+)?))?/);
+    if (!found) return {normal:null,long:null,label:'alcance descritivo: '+txt.slice(0,60),configured:false};
+    const multiplier = /(?:\bp[eé]s\b|\bfeet\b|\bft\b|\bfoot\b)/i.test(txt) ? 0.3048 : 1;
+    const n = Number(found[1]) * multiplier;
+    const l = found[2] ? Number(found[2]) * multiplier : n;
+    if (!(n>0) || !(l>=n) || l>10000) return {normal:null,long:null,label:'alcance inválido (apenas informativo)',configured:false};
+    return {normal:n,long:l,label:found[2] ? `${n.toFixed(1)} / ${l.toFixed(1)} m` : `${n.toFixed(1)} m`,configured:true};
+  }
+  function distance(a,b,scene) {
+    const grid=scene?.grid||{};
+    const cols=Math.max(2,Number(grid.cols)||24), scale=Math.max(.01,Number(grid.scale)||1.5);
+    const w=Math.max(1,Number(scene?.artWidth)||1000),h=Math.max(1,Number(scene?.artHeight)||w*.65);
+    const dx=(Number(a?.x)-Number(b?.x))/100*cols;
+    const dy=(Number(a?.y)-Number(b?.y))/100*cols*h/w;
+    return Math.hypot(dx,dy)*scale;
+  }
+  function obstructed(a,b,walls) {
+    if (!a || !b) return false;
+    const ax=Number(a.x), ay=Number(a.y), bx=Number(b.x), by=Number(b.y);
+    if (![ax,ay,bx,by].every(Number.isFinite))return false;
+    for (const wall of walls||[]) {
+      if (wall.kind==='door' && wall.closed===false)continue;
+      const cx=Number(wall.x1),cy=Number(wall.y1),dx=Number(wall.x2),dy=Number(wall.y2);
+      const den=(bx-ax)*(dy-cy)-(by-ay)*(dx-cx);
+      if (!Number.isFinite(den)||Math.abs(den)<1e-9)continue;
+      const t=((cx-ax)*(dy-cy)-(cy-ay)*(dx-cx))/den;
+      const u=((cx-ax)*(by-ay)-(cy-ay)*(bx-ax))/den;
+      if (.001<t && t<.999 && u>=0 && u<=1)return true;
+    }
+    return false;
+  }
+  function mode(requested, longDisadvantage){
+    const m=['normal','advantage','disadvantage'].includes(requested)?requested:'normal';
+    if (!longDisadvantage)return m;
+    return m==='advantage'?'normal':'disadvantage';
+  }
+  function coverBonus(c){return c==='half'?2:c==='threequarters'?5:0}
+  return {range,distance,obstructed,mode,coverBonus};
+})();
+
+</script>
+<script>
+/* Cronaris V1.7 — ataques com vantagem, distância, alcance e cobertura */
+'use strict';
+(function(){
+  const root=document.getElementById('cr16MapActions');
+  if(!root)return;
+  const controls=document.createElement('div');controls.id='cr17Controls';
+  controls.innerHTML=`<div class="cr17Options"><label>Rolagem do ataque
+     <select id="cr17Mode"><option value="normal">Normal · 1d20</option><option value="advantage">Vantagem · 2d20 maior</option><option value="disadvantage">Desvantagem · 2d20 menor</option></select></label>
+     <div class="cr17Legend">A vantagem/desvantagem é escolhida pelo jogador. Alcance longo acrescenta desvantagem automaticamente; vantagem e desvantagem se cancelam.</div></div>
+    <p id="cr17Preview" role="status" aria-live="polite">Selecione uma arma equipada e um alvo para ver o alcance.</p>`;
+  root.insertBefore(controls,root.lastElementChild);
+  function getWeapon(){const d=state.data||{},stack=(d.snapshot?.inventory||[]).find(x=>x.id===document.getElementById('cr16Weapon').value);
+    const lib=(d.library?.items||[]).find(i=>i.id===stack?.itemId);
+    return {...(stack||{}),...(lib||{})};}
+  function preview(){
+    const el=document.getElementById('cr17Preview'),d=state.data||{},scene=d.scene;
+    const origin=scene?.tokens?.find(t=>t.characterId===d.snapshot?.characterId);
+    const target=scene?.tokens?.find(t=>t.id===document.getElementById('cr16Target').value);
+    const weapon=document.getElementById('cr16Weapon').value?getWeapon():null;
+    if(!origin||!target||!weapon){el.textContent='Selecione uma arma equipada e um alvo para consultar distância e cobertura.';el.className='';return;}
+    const dist=CR17.distance(origin,target,scene),rng=CR17.range(weapon);
+    const cover=target.cr17Cover||'none';
+    const coverName=cover==='half'?'+2 CA':cover==='threequarters'?'+5 CA':cover==='full'?'cobertura total':'sem cobertura';
+    const tooFar=rng.long!==null&&dist>rng.long+.051;
+    const longRange=rng.normal!==null&&dist>rng.normal+.051&&!tooFar;
+    const enforced=scene?.combatRules?.policy!=='advisory';
+    const mode=document.getElementById('cr17Mode').value;
+    const used=CR17.mode(mode,longRange);
+    el.textContent=`Distância: ${dist.toFixed(1).replace('.',',')} m · Alcance: ${rng.label} · Alvo: ${coverName}`+
+      (longRange?' · Alcance longo: desvantagem.':'')+
+      (used!==mode?` · Rolagem efetiva: ${used==='normal'?'normal':used==='advantage'?'vantagem':'desvantagem'}.`:'')+
+      (tooFar?` · ${enforced?'FORA DO ALCANCE':'Aviso: fora do alcance'}.`:'')+
+      (cover==='full'&&enforced?' · COBERTURA TOTAL.':'');
+    el.className=(tooFar||cover==='full')?'cr17Warning':'';
+  }
+  ['cr16Weapon','cr16Target','cr17Mode'].forEach(id=>document.getElementById(id)?.addEventListener('change',preview));
+  const earlierUpdate=update;
+  update=async function(...args){const r=await earlierUpdate(...args);preview();return r};
+  const earlierDraw=drawMap;
+  drawMap=async function(...args){const r=await earlierDraw(...args);preview();return r};
+  const attack=document.getElementById('cr16Attack');
+  attack.onclick=async()=>{
+    const stackId=document.getElementById('cr16Weapon').value;
+    const target=document.getElementById('cr16Target').value;
+    if(!stackId||!target)return flash('Selecione uma arma equipada e um alvo.',true);
+    attack.disabled=true;
+    try{await action('attack',{stackId,target,rollMode:document.getElementById('cr17Mode').value});
+      flash('Ataque enviado para a Mesa com as regras táticas configuradas.');}
+    catch(error){flash(error.message,true)}finally{attack.disabled=false;preview()}
+  };
+  document.title='Cronaris Jogador · V1.7';
+  preview();
+})();
+</script>
+<style>
+#cr17Controls{border:1px solid #5f725c;background:#19251e;padding:11px;border-radius:10px;margin:10px 0}
+#cr17Controls .cr17Options{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#cr17Controls label{font-size:13px;display:flex;flex-direction:column;gap:5px}
+#cr17Controls select{background:#101b15;color:#f4e3ce;padding:9px;border:1px solid #8b754d;border-radius:7px}
+#cr17Controls .cr17Legend{font-size:12px;color:#bbbfae;flex:1;min-width:200px}
+#cr17Preview{margin:10px 0 0;font-size:13px;color:#cfe2bc}#cr17Preview.cr17Warning{color:#f3bc95}
+</style>
+
+<script>
+/* Cronaris V1.8 — prévia de movimento; validação definitiva é sempre no servidor. */
+'use strict';
+(function(){
+  const art=document.getElementById('mapArt');
+  const layer=document.createElement('svg');layer.id='cr18Layer';layer.setAttribute('viewBox','0 0 100 100');layer.setAttribute('preserveAspectRatio','none');
+  layer.innerHTML='<g id="cr18Zones"></g><line id="cr18Line" x1="0" y1="0" x2="0" y2="0" stroke="#e5b578" stroke-width=".5" stroke-dasharray="1.4 1" style="display:none" />';
+  art.append(layer);
+  const menu=document.getElementById('cr16MapActions');
+  const panel=document.createElement('div');panel.id='cr18Movement';panel.setAttribute('aria-live','polite');
+  panel.innerHTML='<strong>👣 Deslocamento</strong><p id="cr18Status">O mapa ainda não possui regras de movimentação.</p><p id="cr18Warning"></p>';
+  menu.append(panel);
+  function valid(v){const n=Number(v);return Number.isFinite(n)?Math.min(100,Math.max(0,n)):0}
+  function dist(a,b,scene){const grid=scene?.grid||{},cols=Math.max(2,Number(grid.cols)||24),scale=Math.max(.01,Number(grid.scale)||1.5);
+    const w=Math.max(1,Number(scene?.artWidth)||1000),h=Math.max(1,Number(scene?.artHeight)||w*.65);
+    const dx=(Number(a.x)-Number(b.x))*cols/100,dy=(Number(a.y)-Number(b.y))*cols*h/(100*w);
+    return Math.hypot(dx,dy)*scale;}
+  function collide(a,b,wall){if(wall.kind==='door'&&wall.closed===false)return false;
+    const ax=+a.x,ay=+a.y,bx=+b.x,by=+b.y,cx=+wall.x1,cy=+wall.y1,dx=+wall.x2,dy=+wall.y2;
+    const den=(bx-ax)*(dy-cy)-(by-ay)*(dx-cx);if(Math.abs(den)<1e-9)return false;
+    const t=((cx-ax)*(dy-cy)-(cy-ay)*(dx-cx))/den,u=((cx-ax)*(by-ay)-(cy-ay)*(bx-ax))/den;
+    return t>.001&&t<.999&&u>=0&&u<=1;}
+  function estimate(a,b,scene){const rules=scene.movementRules||{},zones=rules.terrainEnabled===false||scene.movementStatus?.flying?[]:rules.zones||[],length=dist(a,b,scene);
+    const step=Math.max(.05,Math.max(.01,Number(scene.grid?.scale)||1.5)*.2),count=Math.max(1,Math.min(1500,Math.ceil(length/step)));
+    const reasons=[];if(rules.wallsBlock!==false){const walls=scene.movementWalls||scene.visionRules?.walls||[];if(walls.some(w=>collide(a,b,w)))reasons.push('parede/porta fechada')}
+    let cost=0;for(let i=1;i<=count;i++){const t=(i-.5)/count,x=Number(a.x)+(Number(b.x)-Number(a.x))*t,y=Number(a.y)+(Number(b.y)-Number(a.y))*t;
+      const here=zones.filter(z=>x>=z.x1&&x<=z.x2&&y>=z.y1&&y<=z.y2);
+      if(here.some(z=>z.kind==='blocked')&&!reasons.includes('área intransponível'))reasons.push('área intransponível');
+      cost+=(length/count)*(here.some(z=>z.kind==='difficult')?2:1);
+    }
+    const movement=scene.movementStatus;if(movement?.inCombat&&rules.limitCombat!==false&&cost>(movement.remaining||0)+.02)reasons.push('limite da rodada');
+    return {length,cost,reasons};
+  }
+  function refresh(){const scene=state.data?.scene,rules=scene?.movementRules,st=scene?.movementStatus;
+    if(!scene||!rules){panel.style.display='none';layer.style.display='none';return;}
+    panel.style.display='block';layer.style.display='';
+    let text='Fora de combate: movimento livre, sujeito aos obstáculos do mapa.';
+    if(st?.inCombat&&rules.limitCombat!==false)text=`Rodada ${st.round} · ${Number(st.spent).toFixed(1)} m usados de ${Number(st.speed).toFixed(1)} m · ${Number(st.remaining).toFixed(1)} m restantes`;
+    document.getElementById('cr18Status').textContent=text;
+    let order=document.getElementById('cr111Order');
+    if(!order){order=document.createElement('div');order.id='cr111Order';order.style.cssText='font-size:12px;line-height:1.6;margin:7px 0;color:#e8d8b4';document.getElementById('cr18Status').insertAdjacentElement('afterend',order)}
+    const ini=scene.combat?.initiative;
+    order.replaceChildren();
+    if(Array.isArray(ini)&&ini.length){
+      const heading=document.createElement('strong');heading.textContent='⚔ Iniciativa — ';order.append(heading);
+      ini.forEach((participant,i)=>{const chip=document.createElement('span');chip.textContent=(i?' · ':'')+(participant.active?'▶ ':'')+participant.name+' ('+participant.initiative+')';if(participant.active){chip.style.color='#a6efac';chip.style.fontWeight='bold'}order.append(chip)});
+    }
+
+    document.getElementById('cr18Zones').innerHTML=(rules.terrainEnabled!==false?rules.zones||[]:[]).map(z=>`<rect x="${valid(z.x1)}" y="${valid(z.y1)}" width="${Math.abs(valid(z.x2)-valid(z.x1))}" height="${Math.abs(valid(z.y2)-valid(z.y1))}" fill="${z.kind==='blocked'?'#dd4040':'#d39c36'}" fill-opacity=".23" stroke="${z.kind==='blocked'?'#f66':'#f3cc78'}" stroke-width=".3" />`).join('');
+    document.getElementById('cr18Warning').textContent=rules.policy==='strict'?'Modo rigoroso: movimentos inválidos são recusados.':'Modo orientativo: o mestre recebe avisos, mas você pode mover.';
+    document.getElementById('cr18Warning').className='';
+  }
+  const prevUpdate=update;
+  update=async function(...args){const r=await prevUpdate(...args);refresh();return r};
+  const prevDraw=drawMap;
+  drawMap=async function(...args){const r=await prevDraw(...args);refresh();return r};
+  window.cr18PreviewMove=function(tokenId,x,y){const scene=state.data?.scene,rules=scene?.movementRules;
+    if(!scene||!rules)return;
+    const token=scene.tokens?.find(t=>t.id===tokenId);if(!token)return;
+    const measure=estimate(token,{x,y},scene),strict=rules.policy==='strict',line=document.getElementById('cr18Line');
+    line.style.display='';line.setAttribute('x1',valid(token.x));line.setAttribute('y1',valid(token.y));line.setAttribute('x2',valid(x));line.setAttribute('y2',valid(y));
+    line.setAttribute('stroke',measure.reasons.length?(strict?'#f66b61':'#f6c276'):'#8ee3ae');
+    const warn=document.getElementById('cr18Warning');warn.className=measure.reasons.length?'cr18Bad':'cr18Good';
+    warn.textContent=`Trecho: ${measure.length.toFixed(1)} m · custo: ${measure.cost.toFixed(1)} m`+
+      (measure.reasons.length?` · ${strict?'BLOQUEADO':'Aviso'}: ${measure.reasons.join(', ')}`:' · livre');
+  };
+  window.cr18ClearPreview=function(){document.getElementById('cr18Line').style.display='none';refresh()};
+  const css=document.createElement('style');css.textContent=`
+  #cr18Movement{border-top:1px solid #5a6b52;margin-top:12px;padding-top:12px;color:#e4d4b3}
+  #cr18Movement strong{color:#efd29a}#cr18Movement p{font-size:12px;margin:5px 0}#cr18Warning.cr18Bad{color:#ffad94;font-weight:bold}#cr18Warning.cr18Good{color:#a2e1ac}
+  #cr18Layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+  `;document.head.append(css);
+  document.title='Cronaris Jogador · V1.12';refresh();
+})();
+</script>
+
+
+<script>
+/* Cronaris V1.9 — ações de deslocamento especial pelo próprio jogador. */
+'use strict';
+(function(){
+  const target=document.getElementById('cr16MapActions');
+  const wrap=document.createElement('section');wrap.id='cr19Special';wrap.setAttribute('aria-label','Movimentações especiais');
+  wrap.innerHTML=`<strong>✨ Movimentações especiais</strong>
+    <div class="cr19Buttons"><button type="button" class="btn" id="cr19Dash">🏃 Disparada</button>
+      <button type="button" class="btn alt" id="cr19Flight">🪽 Iniciar voo</button>
+      <button type="button" class="btn alt" id="cr19Teleport">🌀 Teleportar</button></div>
+    <p id="cr19Status" class="tiny">Aguardando uma cena e um personagem.</p>
+    <p id="cr19Help" class="tiny">O teleporte não consome espaços de magia automaticamente. Use a habilidade correspondente na ficha quando necessário.</p>`;
+  target.append(wrap);
+  let teleportArmed=false,pending=false;
+  const own=()=>{const d=state.data;return d?.scene?.tokens?.find(t=>t.characterId===d.snapshot?.characterId)};
+  function refresh(){
+    const scene=state.data?.scene||{},st=scene.movementStatus||{},rules=scene.movementRules||{};
+    const token=own(),lock=!!scene.actionLock;
+    const dash=document.getElementById('cr19Dash'),flight=document.getElementById('cr19Flight'),tp=document.getElementById('cr19Teleport');
+    const limitDash=Number.isFinite(+rules.dashLimit)?+rules.dashLimit:1;
+    const cb=scene.combat||{};
+    const offTurn=!!(rules.turnEnforced&&st.inCombat&&cb.turnActorTokenId&&token&&cb.turnActorTokenId!==token.id);
+    const turnWarning=offTurn?' ⛔ Aguarde sua vez para agir ou mover-se. Reações continuam disponíveis.':'';
+    const spent=(key)=>{const kind=rules.specialCosts?.[key]?.action||({dash:'action',flight:'free',teleport:'free'}[key]);
+      return rules.policy==='strict'&&rules.economyEnabled&&st.inCombat&&kind!=='free'&&(st.economy?.[kind]||0)>=1};
+    dash.disabled=pending||!token||lock||!st.inCombat||(rules.policy==='strict'&&(+st.dashes||0)>=limitDash)||spent('dash');
+    flight.disabled=pending||!token||lock||(!st.flying&&(!rules.allowFlight||!(+st.flightSpeed>0)||spent('flight')));
+    tp.disabled=pending||!token||lock||rules.allowTeleport!==true||(rules.policy==='strict'&&st.inCombat&&st.teleports>=rules.teleportLimit)||spent('teleport');
+    if(offTurn){if(rules.specialCosts?.dash?.action!=='reaction')dash.disabled=true;if(rules.specialCosts?.flight?.action!=='reaction')flight.disabled=true;if(rules.specialCosts?.teleport?.action!=='reaction')tp.disabled=true;}
+    dash.textContent='🏃 Disparada'+(st.inCombat?' ('+(+st.dashes||0)+'/'+limitDash+')':'');
+    flight.textContent=st.flying?'🛬 Pousar':'🪽 Iniciar voo';
+    tp.textContent=teleportArmed?'✕ Cancelar teleporte':'🌀 Teleportar';
+    if(!token||lock){teleportArmed=false;document.getElementById('mapArt').classList.remove('cr19-pick')}
+    const turnInfo=cb.turnName?' ⚔ Vez de '+cb.turnName+(cb.turnCharacterId&&cb.turnCharacterId===state.data?.snapshot?.characterId?' (VOCÊ)':'')+'.':'';
+
+    document.getElementById('cr19Status').textContent=!token?'Coloque primeiro seu token no mapa.':lock?'Cena congelada pelo mestre.':
+       (st.flying?'🪽 Em voo · ':'👣 Em solo · ')+(st.inCombat?`${(+st.remaining||0).toFixed(1)} m restantes · `:'Sem limite de rodada · ')+
+       `Disparadas: ${+st.dashes||0} · Teletransportes: ${+st.teleports||0}.`+
+      (st.economy?` ⏳ Ação: ${st.economy.action||0}/1 · Bônus: ${st.economy.bonus||0}/1 · Reação: ${st.economy.reaction||0}/1.`:'')+turnInfo+turnWarning;
+    document.getElementById('cr19Help').textContent=rules.allowTeleport?
+      `Teleporte: até ${+rules.teleportRange||9} m ${rules.teleportRequiresSight?'para posição visível':''}; não percorre terreno. `+
+      (rules.specialCosts?.teleport?.resourceType==='class'?`Custa ${rules.specialCosts.teleport.amount} ${rules.specialCosts.teleport.resourceName}.`:
+       rules.specialCosts?.teleport?.resourceType==='slot'?`Custa ${rules.specialCosts.teleport.amount} espaço(s) do ${rules.specialCosts.teleport.slotLevel}º círculo.`:
+       'Sem consumo automático de recursos.') :
+      'Teleporte desativado neste mapa. Para voar, informe sua velocidade de voo na ficha. Disparada amplia o deslocamento da rodada.';
+  }
+  async function apply(type,body){if(pending)return;pending=true;refresh();try{await action(type,body);teleportArmed=false;document.getElementById('mapArt').classList.remove('cr19-pick');}
+    catch(e){/* action() já mostra o erro; manter modo teleporte para tentar outra posição */}
+    finally{pending=false;refresh()}}
+  document.getElementById('cr19Dash').addEventListener('click',()=>{if(own())apply('dash',{tokenId:own().id})});
+  document.getElementById('cr19Flight').addEventListener('click',()=>{if(own())apply('flight',{tokenId:own().id,enabled:!state.data?.scene?.movementStatus?.flying})});
+  document.getElementById('cr19Teleport').addEventListener('click',()=>{if(!own())return;teleportArmed=!teleportArmed;document.getElementById('mapArt').classList.toggle('cr19-pick',teleportArmed);refresh();if(teleportArmed)document.getElementById('mapBox').scrollIntoView({block:'center',behavior:'instant'})});
+  // document capture: evita acionar simultaneamente a rotina antiga de arrastar/panorâmica.
+  document.addEventListener('pointerdown',e=>{
+    if(!teleportArmed||pending)return;
+    const box=document.getElementById('mapBox'),art=document.getElementById('mapArt');
+    if(!box.contains(e.target))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const r=art.getBoundingClientRect();if(!r.width||!r.height||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+    const x=Math.max(0,Math.min(100,100*(e.clientX-r.left)/r.width));
+    const y=Math.max(0,Math.min(100,100*(e.clientY-r.top)/r.height));
+    const t=own();if(t)apply('teleport',{tokenId:t.id,x,y});
+  },true);
+  const economyHint=document.createElement('p');economyHint.id='cr20EconomyNote';economyHint.className='tiny';
+  economyHint.style.cssText='border:1px solid var(--edge);border-radius:8px;padding:8px;margin-top:8px';
+  document.getElementById('cr19Help').insertAdjacentElement('afterend',economyHint);
+  const oldRefresh=refresh;
+  refresh=function(){oldRefresh();const scene=state.data?.scene||{},rules=scene.movementRules||{};
+    const cost=rules.specialCosts||{};
+    const fmt=key=>{const x=cost[key]||{},verb={free:'livre',action:'ação',bonus:'ação bônus',reaction:'reação'}[x.action]||'livre';
+      const resource=x.resourceType==='class'?` · ${x.amount||1} ${x.resourceName||'recurso'}`:
+        x.resourceType==='slot'?` · ${x.amount||1} espaço(s) do ${x.slotLevel||1}º círculo`:'';
+      return verb+resource};
+    economyHint.textContent=rules.economyEnabled?
+      `Custos configurados: Disparada (${fmt('dash')}) · Ativar voo (${fmt('flight')}) · Teleporte (${fmt('teleport')}). Os custos são registrados na ficha e no histórico.`:
+      'Economia de ações desligada neste mapa. Recursos especiais ainda podem ter custos configurados pelo mestre.';
+  };
+  const baseUpdate=update;update=async function(...a){const r=await baseUpdate(...a);refresh();return r};
+  const baseDraw=drawMap;drawMap=async function(...a){const r=await baseDraw(...a);refresh();return r};
+  const style=document.createElement('style');style.textContent=`
+   #cr19Special{margin-top:12px;border-top:1px solid #5d6956;padding-top:13px;color:#e5d5b6}
+   #cr19Special strong{font-size:14px;color:#e9d091}
+   #cr19Special .cr19Buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+   #cr19Special button{flex:1 1 120px;min-height:38px}#cr19Special p{line-height:1.55}
+   #mapArt.cr19-pick{cursor:crosshair!important;outline:2px dashed #c7adff}
+  `;document.head.append(style);
+  refresh();
+})();
+</script>
+
+
+<style>
+#cr113Combat{border:1px solid #756948;border-radius:12px;padding:14px;margin:12px 0;background:#22291f;color:#e8dec9}
+#cr113Combat h3{font-size:16px;margin:0 0 8px;color:#e7cf96}
+#cr113Combat .cr113-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
+#cr113Combat .cr113-actions button{min-height:37px}
+#cr113Combat .cr113-warn{color:#f4bc91;font-weight:650}
+#cr113Combat p{margin:7px 0;line-height:1.5}
+</style>
+<script>
+/* Cronaris Conectado V1.13 · Ataque Extra, reações e concentração. */
+'use strict';
+(function(){
+  const pane=document.createElement('section');pane.id='cr113Combat';
+  pane.innerHTML=`<h3>⚔ Combate avançado · V1.13</h3>
+    <div id="cr113AttackInfo" class="tiny">Aguardando personagem...</div>
+    <div id="cr113ReactionInfo" class="tiny"></div>
+    <div id="cr113ConcentrationInfo" class="tiny"></div>
+    <div class="cr113-actions"><button id="cr113SpendReaction" class="btn alt" type="button">↩ Registrar reação</button>
+      <button id="cr113SaveConcentration" class="btn" type="button" hidden>🎲 Testar concentração</button>
+      <button id="cr113EndConcentration" class="btn alt" type="button" hidden>Encerrar concentração</button></div>
+    <p class="tiny">Ataque Extra: configure “Ataques por ação” na ficha. Uma única ação de Ataque permite os ataques adicionais; reações se recuperam no início da sua vez. A queda de PV sincronizada pelo Mestre solicita testes de concentração.</p>`;
+  const combatActions=document.getElementById('cr16MapActions');
+  if(combatActions)combatActions.insertAdjacentElement('afterend',pane);
+  else document.getElementById('mapBox')?.before(pane);
+  const el=id=>document.getElementById(id);
+  const own=()=>state.data?.scene?.tokens?.find(t=>t.characterId===state.data?.snapshot?.characterId);
+  function refresh(){
+    const scene=state.data?.scene||{},s=scene.movementStatus||{},rules=scene.movementRules||{};
+    const snap=state.data?.snapshot||{},conc=state.data?.concentration,cb=scene.combat||{};
+    const active=!!s.inCombat&&!!own(),economy=active&&!!rules.economyEnabled;
+    const limit=Math.max(1,Number(s.attacksPerAction||snap.profile?.attacksPerAction||1));
+    const count=Number(s.attacksUsed)||0;
+    el('cr113AttackInfo').textContent= !active?'Ataques: inicie um combate e posicione seu token para acompanhar.':
+      `Ataques na rodada: ${count}/${limit} · ${economy?'Ação de Ataque compartilhada':'Controle de ações desativado pelo Mestre'}.`;
+    const reactionSpent=Number(s.economy?.reaction||0);
+    el('cr113ReactionInfo').textContent=!active?'Reações: aguardando combate.':
+      `Reação: ${economy?(reactionSpent?'usada (até seu próximo turno)':'disponível'):'economia de ações desativada'}.`;
+    const permitted=!!state.data?.permissions?.abilities;
+    el('cr113SpendReaction').disabled=!economy||!permitted||(!rules.policy||rules.policy==='strict')&&reactionSpent>=1;
+    const offTurn=!!(rules.turnEnforced&&rules.policy==='strict'&&cb.turnActorTokenId&&own()&&cb.turnActorTokenId!==own().id);
+    if(offTurn)el('cr113ReactionInfo').textContent+=' · Disponível mesmo fora do seu turno.';
+    el('cr113ConcentrationInfo').classList.toggle('cr113-warn',!!conc?.pending?.length);
+    el('cr113ConcentrationInfo').textContent=!conc?'Concentração: nenhuma magia ativa.':
+      `Concentrando: ${conc.name||'Magia'}. ${conc.pending?.length?`⚠ ${conc.pending.length} teste(s) pendente(s). Próximo: CD ${conc.pending[0].dc}, dano ${conc.pending[0].damage} PV.`:'Sem testes pendentes.'}`;
+    el('cr113SaveConcentration').hidden=!conc?.pending?.length;
+    el('cr113EndConcentration').hidden=!conc;
+    el('cr113SaveConcentration').disabled=!state.data?.permissions?.dice;
+  }
+  async function act(type,body={}){
+    const button=type==='reaction_use'?el('cr113SpendReaction'):type==='concentration_save'?el('cr113SaveConcentration'):el('cr113EndConcentration');
+    button.disabled=true;
+    try{const result=await action(type,body);if(result?.receipt?.summary)flash(result.receipt.summary);state.revision=-1;await update();}
+    catch(err){flash(err.message,true)}finally{refresh()}
+  }
+  el('cr113SpendReaction').onclick=()=>{
+    const reason=prompt('Qual reação você está usando? (ex.: ataque de oportunidade, Escudo)', 'Reação');
+    if(reason===null)return;
+    act('reaction_use',{reason:reason.slice(0,140)});
+  };
+  el('cr113SaveConcentration').onclick=()=>act('concentration_save');
+  el('cr113EndConcentration').onclick=()=>{if(confirm('Encerrar a concentração na magia atual?'))act('concentration_stop')};
+  const prev=update;
+  update=async function(...args){await prev(...args);refresh()};
+  refresh();
+  document.title='Cronaris Jogador · V1.13';
+})();
+</script>
+
+<style>
+#cr114Effects{border:1px solid #796947;background:#25291f;border-radius:10px;padding:11px;margin:12px 0}
+#cr114Effects h3{font-size:15px;color:#e9d49a;margin:0 0 6px}
+#cr114Effects .cr114-item{padding:7px 0;border-bottom:1px solid #56513d;font-size:12px}
+#cr114Effects .cr114-item small{color:#baae91;display:block}
+</style>
+<script>
+/* Cronaris Conectado V1.14 · condições visíveis ao jogador, somente leitura. */
+'use strict';
+(function(){
+  const pane=document.createElement('section');pane.id='cr114Effects';
+  pane.innerHTML='<h3>🛡 Condições e efeitos ativos · V1.14</h3><div id="cr114List" class="tiny">Aguardando sincronização...</div><p class="tiny">Efeitos são controlados pelo Mestre. Duração em turnos próprios; valores 0 não expiram automaticamente.</p>';
+  (document.getElementById('cr113Combat')||document.getElementById('mapBox'))?.insertAdjacentElement('afterend',pane);
+  function render(){
+    const list=document.getElementById('cr114List');if(!list)return;
+    const effects=state.data?.effects||[];
+    list.replaceChildren();
+    if(!effects.length){list.textContent='Nenhum efeito compartilhado ativo.';return;}
+    for(const effect of effects){
+      const row=document.createElement('div');row.className='cr114-item';
+      const title=document.createElement('strong');title.textContent=effect.name+' · '+(effect.remaining?effect.remaining+' turno(s)':'sem prazo');
+      row.append(title);
+      if(effect.note){const small=document.createElement('small');small.textContent=effect.note;row.append(small)}
+      list.append(row);
+    }
+  }
+  const previous=update;
+  update=async function(...args){await previous(...args);render()};
+  render();document.title='Cronaris Jogador · V1.14';
+})();
+</script>
+
+</body></html>
