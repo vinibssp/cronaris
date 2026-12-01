@@ -1,0 +1,81 @@
+CRONARIS CONECTADO V1.20 — VISUAL GRIMORIO
+==========================================
+
+Esta atualizacao usa a V1.19 como base e muda APENAS a aparencia e a
+disposicao das telas do Mestre e do Jogador. Regras, servidor, dados,
+sincronizacao, visao dinamica, paredes, portas, luzes e objetos continuam
+exatamente como na V1.19.
+
+INSTALACAO
+1. Faca backup de toda a instalacao e, principalmente, de CRONARIS_DADOS.
+2. Descompacte esta versao em uma NOVA pasta.
+3. Copie para a nova pasta o CRONARIS_DADOS da versao anterior, com o
+   servidor fechado. Nao sobrescreva o backup.
+4. Execute INICIAR_CRONARIS.bat (Windows) ou INICIAR_CRONARIS.sh.
+5. Abra as telas Mestre e Jogador no endereco indicado pelo inicializador.
+6. Teste com uma campanha e mapa de exemplo antes de usar sua campanha real.
+
+O QUE MUDOU NO VISUAL
+- Identidade "Grimorio": fundo umbra, texto cor de osso, rubricas em
+  vermelho e ocre so para destaque. Sem gradientes, sombras ou cantos
+  arredondados.
+- Tipografia: IM Fell English (titulos e nomes) e Alegreya Sans (interface).
+  As fontes estao EMBUTIDAS nos arquivos .html: funcionam sem internet.
+- Os emojis dos rotulos foram trocados por icones de traco (barra do Mestre)
+  ou escondidos. O texto original continua no arquivo.
+
+ONDE FICA CADA COISA — MESTRE
+- CAPITULOS NO TOPO: a antiga barra estreita da esquerda agora e uma linha
+  de capitulos logo abaixo do cabecalho (Sessao, Mapas, Fichas, Combate,
+  Cenario, Audio, Tempo, Historia, Ao vivo e Buscar, a direita).
+- O MAPA ocupa toda a largura da tela.
+- ESCUDO DO MESTRE: o painel que antes abria por cima do mapa, a esquerda,
+  agora abre EMBAIXO, como um escudo. O mapa encolhe para nao ficar coberto.
+  O conteudo do painel e distribuido em colunas lado a lado.
+  Para fechar: o X do painel, clicar de novo no capitulo, ou o botao
+  "recolher o escudo" acima dele.
+- AO VIVO: continua no mesmo botao, agora na linha de capitulos. Quando
+  ligado, fica sublinhado em verde.
+- Em celular, o escudo ocupa a parte de baixo da tela em uma coluna.
+
+ONDE FICA CADA COISA — JOGADOR
+- O retrato, o nome e os pontos de vida viram uma faixa no topo da pagina.
+- As secoes (Ficha, Inventario, Habilidades, Dados, Recados...) viram abas
+  horizontais logo abaixo.
+- A MESA AO LADO: em telas com 1180 px de largura ou mais, o mapa da sessao
+  fica sempre visivel a direita, junto com as acoes do personagem no mapa,
+  enquanto o jogador usa a ficha a esquerda. Nessas telas a aba "Mapa" some,
+  porque o mapa ja esta a vista. Em telas menores, tudo volta a funcionar
+  como na V1.19, com a aba "Mapa".
+
+ROTEIRO DE TESTE RAPIDO
+[ ] Abra o Mestre: confira a linha de capitulos no topo e o mapa inteiro.
+[ ] Clique em Combate: o escudo abre embaixo e o mapa encolhe.
+[ ] Feche o escudo pelo X e por "recolher o escudo".
+[ ] Cenario -> Construir: desenhe uma parede e uma porta como na V1.19.
+[ ] Ligue Ao vivo pela linha de capitulos; conecte um Jogador.
+[ ] No Jogador (tela larga): abra a Ficha e confira o mapa a direita.
+[ ] Mova o token do jogador no mapa da direita.
+[ ] No Jogador (celular ou janela estreita): use a aba Mapa normalmente.
+[ ] Abra e feche janelas: conexao, novo mapa, editar objeto, menu.
+[ ] Reinicie o servidor: confirme a preservacao dos dados da campanha.
+
+LIMITACOES E OBSERVACOES
+- A V1.20 e uma camada visual adicionada ao final de CRONARIS_MESTRE.html e
+  CRONARIS_JOGADOR.html (blocos cr120Fonts, cr120Style e cr120Script).
+  Para voltar ao visual antigo, use os arquivos da V1.19; os dados sao os
+  mesmos e nao precisam de conversao.
+- CRONARIS_SERVIDOR.py e os inicializadores nao foram alterados.
+- A antiga segunda tela local (espelhamento sem servidor) manteve o visual
+  anterior.
+- Alguns textos e emojis no meio de frases, e cores escolhidas por voce
+  (pins, objetos, temas de ficha), foram mantidos de proposito.
+- Os arquivos .html ficaram maiores (cerca de 440 KB a mais) por causa das
+  fontes embutidas.
+- Testado em Chromium: Mestre sem servidor, Mestre conectado ao servidor
+  local, Ao vivo ligado, Jogador criando personagem e recebendo o mapa ao
+  lado da ficha, e larguras de 390 px e 1440 px. Nao foram feitos testes com
+  seu equipamento, rede ou seus dados reais.
+
+Dica: envie capturas de qualquer tela que tenha ficado com cor, fonte ou
+posicao estranha; a camada visual pode ser ajustada sem mexer nas regras.
